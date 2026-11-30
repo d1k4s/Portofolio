@@ -22,7 +22,7 @@ export const Contact: React.FC = () => {
 
   const email = 'REDACTED@example.com';
   const whatsappNumber = '+62 000-0000-0000';
-  const whatsappUrl = 'https://wa.me/6285175287089';
+  const whatsappUrl = 'https://wa.me/REDACTED';
 
   const handleCopyEmail = async () => {
     try {
@@ -102,7 +102,7 @@ export const Contact: React.FC = () => {
             {/* Social links */}
             <div className="flex flex-wrap gap-6 pt-2">
               <a
-                href="https://www.linkedin.com/in/REDACTED"
+                href="https://linkedin.com/in/REDACTED/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="wave-target inline-flex items-center gap-2 text-sm font-semibold text-[var(--sc-ink)] hover:underline"
@@ -167,14 +167,29 @@ export const Contact: React.FC = () => {
                 />
               </div>
 
-              <div className="pt-4">
+              <div className="pt-4 flex flex-wrap items-center gap-4">
                 <button
                   type="submit"
-                  className="wave-target inline-flex items-center justify-between gap-8 px-8 py-4 rounded-lg bg-[var(--sc-ink)] text-[var(--sc-canvas)] font-semibold text-sm hover:opacity-90 transition-opacity shadow-md min-h-[52px]"
+                  className="wave-target inline-flex items-center justify-between gap-6 px-7 py-3.5 rounded-lg bg-[var(--sc-ink)] text-[var(--sc-canvas)] font-semibold text-sm hover:opacity-90 transition-opacity shadow-sm min-h-[48px]"
                 >
                   <WaveText>{t.contact.formSubmit}</WaveText>
                   <ArrowUpRight size={18} />
                 </button>
+
+                <a
+                  href={`https://wa.me/REDACTED?text=${encodeURIComponent(
+                    formData.name
+                      ? `Halo Dwi Nafis, saya ${formData.name}. ${formData.message || 'Saya ingin mendiskusikan peluang proyek/kolaborasi.'}`
+                      : 'Halo Dwi Nafis, saya ingin mendiskusikan peluang proyek/kolaborasi.'
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[var(--line)] bg-[var(--sc-surface)] text-[var(--sc-ink)] font-semibold text-sm hover:border-[var(--sc-ink)] transition-colors min-h-[48px]"
+                >
+                  <MessageSquare size={16} />
+                  <span>{t.contact.whatsappDirect}</span>
+                  <ArrowUpRight size={14} className="opacity-70" />
+                </a>
               </div>
             </form>
           </div>

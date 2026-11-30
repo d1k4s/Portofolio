@@ -343,7 +343,7 @@ export const FooterCrowd: React.FC = () => {
         >
           {/* Giant Background Word */}
           <span className="footer-crowd-name" aria-hidden="true">
-            NAFIS.
+            DIKA.
           </span>
 
           {/* Back Canvas Layer */}
@@ -351,7 +351,7 @@ export const FooterCrowd: React.FC = () => {
 
           {/* Standing Portrait */}
           <img
-            src="/footer/bengaluru/aswin-standing.webp"
+            src="/footer/bengaluru/dika-standing.webp"
             alt=""
             width="375"
             height="1400"

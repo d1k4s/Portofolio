@@ -483,10 +483,8 @@ export const Hero: React.FC = () => {
           <span className="hero-year">©2026</span>
           <span className="hero-focus">
             <span className="terminal-text">
-              <span aria-hidden="true">{'{{\u00A0'}</span>
-              <span>/{displayText || 'FULL STACK DEVELOPER & AI ENGINEER'}</span>
+              <span>{displayText || 'FULL STACK DEVELOPER & AI ENGINEER'}</span>
               <span className="terminal-caret" aria-hidden="true" />
-              <span aria-hidden="true">{'\u00A0}}'}</span>
             </span>
           </span>
         </div>

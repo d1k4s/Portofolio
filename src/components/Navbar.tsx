@@ -199,7 +199,7 @@ export const Navbar: React.FC = () => {
 
                 <div className="flex items-center gap-2">
                   <a
-                    href="https://www.linkedin.com/in/REDACTED"
+                    href="https://linkedin.com/in/REDACTED/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 rounded-full bg-[#141414] text-[#fafafa] flex items-center justify-center hover:-translate-y-1 transition-transform"

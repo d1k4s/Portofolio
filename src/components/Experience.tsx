@@ -10,6 +10,14 @@ export const Experience: React.FC = () => {
   const roadmapRef = useRef<HTMLDivElement>(null);
   const inkPathRef = useRef<SVGPathElement>(null);
   const [road, setRoad] = useState({ d: '', width: 1, height: 1 });
+  const [expandedMap, setExpandedMap] = useState<Record<string, boolean>>({});
+
+  const toggleExpand = (id: string) => {
+    setExpandedMap((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
 
   // Compute curved SVG path dynamically connecting all stop markers
   useEffect(() => {
@@ -132,37 +140,57 @@ export const Experience: React.FC = () => {
           )}
 
           {/* Stops */}
-          {t.experience.items.map((item) => (
-            <article
-              key={item.id}
-              className={`journey-stop ${item.isCurrent ? 'journey-now' : ''}`}
-            >
-              <span className="journey-stop-marker" aria-hidden="true">
-                <span />
-              </span>
+          {t.experience.items.map((item) => {
+            const isExpanded = !!expandedMap[item.id];
+            return (
+              <article
+                key={item.id}
+                className={`journey-stop ${item.isCurrent ? 'journey-now' : ''}`}
+              >
+                <span className="journey-stop-marker" aria-hidden="true">
+                  <span />
+                </span>
 
-              <div className="journey-stop-content">
-                <p className="journey-date">
-                  <span>{item.period}</span>
-                  {item.isCurrent && (
-                    <span className="journey-current">
-                      {t.experience.currentRoleBadge}
-                    </span>
-                  )}
-                </p>
+                <div className="journey-stop-content">
+                  <p className="journey-date">
+                    <span>{item.period}</span>
+                    {item.isCurrent && (
+                      <span className="journey-current">
+                        {t.experience.currentRoleBadge}
+                      </span>
+                    )}
+                  </p>
 
-                <h3 className="text-xl font-bold text-[var(--sc-ink)] tracking-tight">
-                  {item.role}
-                </h3>
-                <p className="text-sm font-semibold text-[var(--sc-ink-soft)] mt-1">
-                  {item.company} &middot; {item.location}
-                </p>
-                <p className="text-sm text-[var(--sc-ink-soft)] mt-3 leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            </article>
-          ))}
+                  <h3 className="text-xl font-bold text-[var(--sc-ink)] tracking-tight">
+                    {item.role}
+                  </h3>
+                  <p className="text-sm font-semibold text-[var(--sc-ink-soft)] mt-1">
+                    {item.company} &middot; {item.location}
+                  </p>
+                  
+                  <div className="mt-3">
+                    <p
+                      className={`text-sm text-[var(--sc-ink-soft)] leading-relaxed transition-all ${
+                        isExpanded ? '' : 'line-clamp-2'
+                      }`}
+                    >
+                      {item.description}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(item.id)}
+                      className="mt-2 text-xs font-mono text-[var(--sc-ink)] hover:text-[var(--sc-ink-soft)] inline-flex items-center gap-1 border border-[var(--line)] hover:border-[var(--sc-ink)] rounded px-2.5 py-1 transition-colors"
+                      aria-expanded={isExpanded}
+                    >
+                      <span>
+                        {isExpanded ? t.experience.collapseDetail : t.experience.expandDetail}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

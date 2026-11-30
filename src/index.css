@@ -335,9 +335,11 @@ body::before {
   display: block;
 }
 
-.portrait-face-front img,
-.hero-portrait-link img {
-  filter: grayscale(100%) contrast(1.08);
+.portrait-face img,
+.hero-portrait-link img,
+.bio-portrait img {
+  filter: grayscale(100%) contrast(1.1) brightness(1.02);
+  transition: opacity 0.2s ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -378,17 +380,56 @@ body::before {
 }
 
 .glyph-background {
-  pointer-events: auto;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+  pointer-events: none;
+  color: var(--sc-ink);
+  position: relative;
   overflow: hidden;
 }
 
-.glyph-background canvas {
+.glyph-background > canvas {
   width: 100%;
   height: 100%;
   display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.glyph-code-fallback {
+  white-space: pre;
+  opacity: 0.05;
+  margin: 0;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+[data-theme="dark"] .glyph-code-fallback {
+  opacity: 0.08;
+}
+
+.glyph-background[data-renderer="webgl"] .glyph-code-fallback {
+  visibility: hidden;
+}
+
+.hero-code-background {
+  z-index: 0;
+  width: 100vw;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%);
+}
+
+@media print {
+  .hero-code-background {
+    display: none;
+  }
 }
 
 .hero-portrait-link {

@@ -1,377 +1,550 @@
 import React, { useEffect, useRef } from 'react';
 
-// GLSL ES 1.0 Shaders
+// GLSL ES 1.0 Shaders (Exact aswinpanengal.me engine)
 const VERT_SRC = `
 attribute vec2 position;
-varying vec2 vUv;
 void main() {
-  vUv = 0.5 * (position + 1.0);
   gl_Position = vec4(position, 0.0, 1.0);
 }
 `;
 
 const FRAG_SRC = `
 precision highp float;
-varying vec2 vUv;
+uniform sampler2D atlas;
+uniform vec2 size;
+uniform vec2 cell;
+uniform float dpr;
+uniform float count;
+uniform float time;
+uniform float rest;
+uniform float haze;
+uniform float hoverInk;
+uniform vec3 pointer;
+uniform float activity;
+uniform vec2 drift;
+uniform vec3 color;
+uniform vec3 accent;
+uniform vec4 waves[12];
+uniform vec4 trail[8];
 
-uniform sampler2D uAtlas;
-uniform vec2 uResolution;
-uniform vec3 uPointer; // x, y, active (0..1)
-uniform float uTime;
-uniform vec4 uWaves[6]; // x, y, startTime, strength
-uniform float uDark; // 1.0 for dark mode, 0.0 for light mode
-
-// Pseudo-random & smooth fbm noise
 float hash(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 
-float noise(vec2 p) {
+float smoothNoise(vec2 p) {
   vec2 i = floor(p);
   vec2 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  float a = hash(i);
-  float b = hash(i + vec2(1.0, 0.0));
-  float c = hash(i + vec2(0.0, 1.0));
-  float d = hash(i + vec2(1.0, 1.0));
-  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
 }
 
-float fbm(vec2 p) {
+float clouds(vec2 p) {
   float v = 0.0;
-  float a = 0.5;
-  for (int i = 0; i < 3; i++) {
-    v += a * noise(p);
-    p *= 2.05;
+  float a = 0.55;
+  for (int i = 0; i < 4; i++) {
+    v += a * smoothNoise(p);
+    p = p * 2.02 + vec2(17.1, 9.4);
     a *= 0.5;
   }
   return v;
 }
 
+float outline(float kind, float angle, float phase) {
+  if (kind < 0.5) return 1.0;
+  if (kind < 1.5) {
+    float s = sin(angle);
+    float c = cos(angle);
+    return (2.0 - 2.0 * s + s * sqrt(abs(c)) / (s + 1.4)) * 0.42;
+  }
+  return 1.0 + 0.14 * sin(3.0 * angle + phase) + 0.08 * sin(5.0 * angle - phase * 1.3);
+}
+
 void main() {
-  vec2 st = gl_FragCoord.xy / uResolution.xy;
-  st.y = 1.0 - st.y; // Match screen coordinate system
+  vec2 pixel = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
+  vec2 index = floor(pixel / cell);
+  vec2 point = (index + 0.5) * cell / dpr;
 
-  // Scale down repeating coordinates so text appears significantly LARGER and sharper
-  vec2 atlasUv = fract(st * vec2(1.15, 1.35) + vec2(0.0, uTime * 0.003));
-  float codeGlyph = texture2D(uAtlas, atlasUv).r;
-
-  // Background subtle noise cloud
-  float cloud = fbm(st * 3.5 + vec2(uTime * 0.02, -uTime * 0.015));
-
-  // Pointer hover calculation
-  vec2 ptrPos = uPointer.xy / uResolution.xy;
-  float distToMouse = distance(st * vec2(uResolution.x / uResolution.y, 1.0),
-                               ptrPos * vec2(uResolution.x / uResolution.y, 1.0));
-
-  // Mouse radial aura reveal (larger radius and clean visibility)
-  float hoverAura = smoothstep(0.48, 0.0, distToMouse) * uPointer.z;
-  float hoverCore = smoothstep(0.18, 0.0, distToMouse) * uPointer.z;
-
-  // Click & fast movement ripples
-  float rippleVal = 0.0;
+  float ring = 0.0;
   for (int i = 0; i < 6; i++) {
-    float age = uTime - uWaves[i].z;
-    if (age > 0.0 && age < 2.0) {
-      vec2 wPos = uWaves[i].xy / uResolution.xy;
-      float wDist = distance(st * vec2(uResolution.x / uResolution.y, 1.0),
-                             wPos * vec2(uResolution.x / uResolution.y, 1.0));
-      float currentRadius = age * 0.45;
-      float ring = smoothstep(0.06, 0.0, abs(wDist - currentRadius));
-      float fade = max(0.0, 1.0 - (age / 2.0)) * uWaves[i].w;
-      rippleVal += ring * fade;
-    }
+    vec4 a = waves[i * 2];
+    vec4 b = waves[i * 2 + 1];
+    if (a.w <= 0.0) continue;
+    vec2 v = point - a.xy;
+    float angle = atan(-v.y, v.x);
+    float shape = mix(1.0, outline(b.x, angle, b.z), b.y);
+    shape *= 1.0 + 0.07 * sin(3.0 * angle + b.z + b.w) + 0.05 * sin(5.0 * angle - b.z * 1.7 - b.w * 1.3) + 0.03 * sin(9.0 * angle + b.w * 2.1);
+    float d = length(v) - a.z * shape;
+    float k = d > 0.0 ? d / 14.0 : d / 42.0;
+    ring = max(ring, exp(-k * k) * a.w);
   }
 
-  // Baseline resting visibility so code is always legibly visible, then blooms on hover
-  float baseline = 0.16;
-  float reveal = clamp(baseline + hoverAura * 1.5 + hoverCore * 0.8 + rippleVal * 0.95 + cloud * 0.08, 0.0, 1.0);
-  
-  // Glyph intensity
-  float glyphIntensity = codeGlyph * reveal;
+  float focus = length((point - pointer.xy) / vec2(86.0, 48.0));
+  float hover = pointer.z * (1.0 - smoothstep(0.12, 1.0, focus));
+  for (int i = 0; i < 8; i++) {
+    vec4 t = trail[i];
+    if (t.w <= 0.0) continue;
+    vec2 v = point - t.xy;
+    hover += t.w * exp(-dot(v, v) / (2.0 * t.z * t.z));
+  }
+  hover = min(hover, 1.0);
 
-  // Exact theme canvas colors
-  vec3 lightBg = vec3(0.968, 0.957, 0.941); // #f7f4f0
-  vec3 lightInk = vec3(0.08, 0.08, 0.08);   // #141414
-  vec3 darkBg = vec3(0.09, 0.09, 0.086);     // #171716
-  vec3 darkInk = vec3(0.96, 0.95, 0.94);     // #f5f4f0
+  mat2 turn = mat2(0.82, 0.57, -0.57, 0.82);
+  vec2 q = turn * (point - drift);
+  float blob = smoothNoise(vec2(q.x / 140.0, q.y / 80.0) + vec2(time * 0.04, 0.0)) * 0.62
+    + smoothNoise(vec2(q.x / 62.0, q.y / 36.0) + vec2(3.7, time * 0.06)) * 0.38;
+  float grain = smoothNoise(vec2(q.x / 30.0, q.y / 14.0) + vec2(time * 0.2, 7.3));
+  float cloud = blob * (0.82 + 0.24 * grain);
+  float mask = pow(smoothstep(0.47 - 0.2 * activity, 0.84, cloud), 2.6);
 
-  vec3 bgColor = mix(lightBg, darkBg, uDark);
-  vec3 inkColor = mix(lightInk, darkInk, uDark);
+  float ink = texture2D(atlas, pixel / size).a;
 
-  // Slight bloom under active mouse core
-  vec3 accentGlow = mix(vec3(0.0, 0.0, 0.0), vec3(1.0, 1.0, 1.0), uDark);
-
-  vec3 finalColor = mix(bgColor, inkColor, glyphIntensity * 0.85);
-  finalColor += accentGlow * hoverCore * 0.15;
-
-  gl_FragColor = vec4(finalColor, 1.0);
+  // Quiet islands of code remain visible even without pointer movement
+  vec2 viewport = size / dpr;
+  vec2 patchSize = vec2(min(110.0, viewport.x * 0.23), 38.0);
+  vec2 a = (point - viewport * vec2(0.16, 0.22)) / patchSize;
+  vec2 b = (point - viewport * vec2(0.83, 0.36)) / patchSize;
+  vec2 c = (point - viewport * vec2(0.22, 0.77)) / patchSize;
+  vec2 d = (point - viewport * vec2(0.84, 0.82)) / patchSize;
+  float idle = max(
+    max(exp(-dot(a, a)) * (0.8 + 0.15 * sin(time * 0.18)),
+        exp(-dot(b, b)) * (0.8 + 0.15 * sin(time * 0.18 + 1.6))),
+    max(exp(-dot(c, c)) * (0.8 + 0.15 * sin(time * 0.18 + 3.2)),
+        exp(-dot(d, d)) * (0.8 + 0.15 * sin(time * 0.18 + 4.8)))
+  );
+  float grey = ink * clamp(rest + 0.075 * idle + haze * mask * (1.0 + 0.3 * activity) + hoverInk * hover * (0.9 + 0.1 * mask), 0.0, 1.0);
+  float blue = ink * ring * 0.10;
+  float alpha = grey + blue - grey * blue;
+  vec3 tint = color * grey * (1.0 - blue) + accent * blue;
+  gl_FragColor = vec4(tint, alpha);
 }
 `;
 
-// Real verified code & biography data of Dwi Nafis Mahardika (exact like aswinpanengal.me)
-const REAL_ENGINEER_CODE = [
-  'const dwi = {',
-  '  name: "<Full Stack Developer/>",',
-  '  role: "Full Stack Developer & AI Engineer",',
-  '  focus: ["Edge Computer Vision", "Offline-First Mobile", "High-Throughput APIs"],',
-  '  experience: [',
-  '    { role: "Full Stack Engineer & Data Specialist", org: "BPS Jember", status: "Recent" },',
-  '    { role: "Independent Software Consultant", clients: "Commercial Enterprise", status: "Active" }',
-  '  ],',
-  '  education: {',
-  '    degree: "Applied Bachelor in Informatics Engineering",',
-  '    institution: "State Polytechnic of Jember (POLIJE)",',
-  '    focus: "Distributed Systems & Machine Learning"',
-  '  },',
-  '  projects: {',
-  '    AsliWangiPOS: "Low-latency offline-first SQLite sync engine & thermal printing",',
-  '    IndustrialDefectInspector: "60 FPS real-time conveyor anomaly detection with YOLOv8",',
-  '    SmartAnalyticsHub: "Automated regional data ETL pipeline & statistical dashboard"',
-  '  },',
-  '  skills: {',
-  '    "Mobile & Frontend": ["Flutter", "Dart", "BLoC", "React", "TypeScript", "Tailwind CSS"],',
-  '    "AI & Computer Vision": ["Python", "PyTorch", "YOLOv8", "OpenCV", "TensorRT", "Pandas"],',
-  '    "Backend & Cloud": ["FastAPI", "Laravel", "PostgreSQL", "SQLite", "Redis", "Docker"]',
-  '  },',
-  '  contact: { email: "REDACTED@example.com", phone: "+62 000 0000 0000", github: "REDACTED" }',
-  '};',
-  '',
-  'export default function Portfolio() {',
-  '  return <main className="portfolio-stage">{/* Clean deterministic render */}</main>;',
-  '}',
-];
+// Verified engineer code representation (No AI slop, concrete facts)
+const CODE_SOURCE = `const dwiNafis = {
+  name: "Dwi Nafis Mahardika",
+  role: "Full Stack Developer & AI Engineer",
+  focus: ["Edge Computer Vision", "Offline-First Mobile", "Cloud APIs"],
+  experience: [
+    { role: "Mobile POS Cashier Application", org: "Asli Wangi Parfume", tech: "Flutter, Supabase, ESC/POS" },
+    { role: "Collaborative Inventory System", org: "Sari Wangi Parfume", tech: "Cross-Platform Sync" },
+    { role: "Mobile Developer Intern", org: "Studyo.io", tech: "Dart 2D Engine, State Management" },
+    { role: "AI & Web Developer", org: "PT DataIns X BRIN", tech: "Crop Planning ML Models" },
+    { role: "Computer Vision Engineer", org: "CV Sultan Farm MSIB", tech: "Python, YOLOv8, Raspberry Pi" }
+  ],
+  education: {
+    degree: "Bachelor of Applied Science in Informatics",
+    institution: "State Polytechnic of Jember (POLIJE)",
+    focus: "Distributed Systems & Machine Learning"
+  },
+  projects: {
+    AsliWangiPOS: "Low-latency offline-first SQLite sync engine & ESC/POS printing",
+    IndustrialDefectInspector: "60 FPS real-time conveyor anomaly detection with YOLOv8",
+    SmartAnalyticsHub: "Automated regional data ETL pipeline & statistical dashboard"
+  },
+  skills: {
+    mobile: ["Flutter", "Dart", "BLoC", "Riverpod", "SQLite"],
+    web: ["React", "TypeScript", "Tailwind CSS", "Vite", "Next.js"],
+    aiAndVision: ["Python", "PyTorch", "YOLOv8", "OpenCV", "TensorRT"],
+    backend: ["FastAPI", "Laravel", "PostgreSQL", "Redis", "Docker"]
+  },
+  contact: {
+    email: "REDACTED@example.com",
+    whatsapp: "+62 000-0000-0000",
+    github: "https://github.com/REDACTED"
+  }
+};
 
-export const GlyphBackground: React.FC = () => {
+export default function Portfolio() {
+  return <main className="portfolio-stage">{/* Engineered with precision */}</main>;
+}`;
+
+interface GlyphBackgroundProps {
+  className?: string;
+  fontSize?: number;
+  interactive?: boolean;
+}
+
+export const GlyphBackground: React.FC<GlyphBackgroundProps> = ({
+  className = '',
+  fontSize = 12,
+  interactive = true,
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    if (!container || !canvas) return;
 
     const gl = canvas.getContext('webgl', {
-      alpha: false,
+      alpha: true,
+      premultipliedAlpha: true,
       antialias: false,
-      depth: false,
-      stencil: false,
-      powerPreference: 'high-performance',
     });
-
     if (!gl) return;
 
-    // 1. Generate High-Res Offscreen Code Atlas Texture (Large clear typography 24px)
-    const atlasCanvas = document.createElement('canvas');
-    atlasCanvas.width = 1536;
-    atlasCanvas.height = 1536;
-    const actx = atlasCanvas.getContext('2d');
-    if (actx) {
-      actx.fillStyle = '#000000';
-      actx.fillRect(0, 0, 1536, 1536);
-      actx.font = 'bold 24px "Space Grotesk", Consolas, monospace';
-      actx.fillStyle = '#ffffff';
-      actx.textBaseline = 'top';
-
-      let y = 28;
-      for (let i = 0; i < 48; i++) {
-        const line = REAL_ENGINEER_CODE[i % REAL_ENGINEER_CODE.length];
-        actx.fillText(line, 24, y);
-        y += 36;
-        if (y > 1500) break;
-      }
-    }
-
-    // 2. Compile WebGL Shaders & Program
-    const createShader = (type: number, src: string) => {
-      const shader = gl.createShader(type);
-      if (!shader) return null;
-      gl.shaderSource(shader, src);
-      gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-        gl.deleteShader(shader);
-        return null;
-      }
-      return shader;
+    const shadersToDelete: WebGLShader[] = [];
+    const compile = (type: number, src: string) => {
+      const s = gl.createShader(type);
+      if (!s) return null;
+      shadersToDelete.push(s);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
     };
 
-    const vertShader = createShader(gl.VERTEX_SHADER, VERT_SRC);
-    const fragShader = createShader(gl.FRAGMENT_SHADER, FRAG_SRC);
-    if (!vertShader || !fragShader) return;
+    const vert = compile(gl.VERTEX_SHADER, VERT_SRC);
+    const frag = compile(gl.FRAGMENT_SHADER, FRAG_SRC);
+    const prog = gl.createProgram();
 
-    const program = gl.createProgram();
-    if (!program) return;
-    gl.attachShader(program, vertShader);
-    gl.attachShader(program, fragShader);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
+    if (!vert || !frag || !prog) {
+      shadersToDelete.forEach((s) => gl.deleteShader(s));
+      if (prog) gl.deleteProgram(prog);
+      return;
+    }
 
-    // 3. Fullscreen Quad Buffer
-    const quadBuffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+    gl.attachShader(prog, vert);
+    gl.attachShader(prog, frag);
+    gl.linkProgram(prog);
+
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      shadersToDelete.forEach((s) => gl.deleteShader(s));
+      gl.deleteProgram(prog);
+      return;
+    }
+
+    gl.useProgram(prog);
+
+    // Quad Buffer
+    const quad = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.bufferData(
       gl.ARRAY_BUFFER,
       new Float32Array([-1, -1, 3, -1, -1, 3]),
       gl.STATIC_DRAW
     );
+    const posLoc = gl.getAttribLocation(prog, 'position');
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
-    const posAttr = gl.getAttribLocation(program, 'position');
-    gl.enableVertexAttribArray(posAttr);
-    gl.vertexAttribPointer(posAttr, 2, gl.FLOAT, false, 0, 0);
-
-    // 4. Create and upload Atlas Texture
-    const atlasTex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, atlasTex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas);
+    // Texture setup
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
-    // Uniform locations
-    const uResLoc = gl.getUniformLocation(program, 'uResolution');
-    const uPointerLoc = gl.getUniformLocation(program, 'uPointer');
-    const uTimeLoc = gl.getUniformLocation(program, 'uTime');
-    const uWavesLoc = gl.getUniformLocation(program, 'uWaves');
-    const uDarkLoc = gl.getUniformLocation(program, 'uDark');
+    const uniformKeys = [
+      'atlas', 'size', 'cell', 'dpr', 'time', 'rest', 'haze', 'hoverInk',
+      'pointer', 'activity', 'drift', 'color', 'accent', 'waves[0]', 'trail[0]',
+    ] as const;
 
-    // State
-    let animId = 0;
-    let width = 0;
-    let height = 0;
-    let startTime = performance.now();
-    let isVisible = true;
+    const uniforms = Object.fromEntries(
+      uniformKeys.map((k) => [k, gl.getUniformLocation(prog, k)])
+    ) as Record<string, WebGLUniformLocation | null>;
 
-    const pointer = {
-      targetX: window.innerWidth * 0.5,
-      targetY: window.innerHeight * 0.45,
-      currentX: window.innerWidth * 0.5,
-      currentY: window.innerHeight * 0.45,
-      active: 0,
-      targetActive: 0,
+    gl.uniform1i(uniforms.atlas, 0);
+    gl.uniform1f(uniforms.rest, 0.025);
+    gl.uniform1f(uniforms.haze, 0.08);
+    gl.uniform1f(uniforms.hoverInk, 0.38);
+
+    const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const atlasCanvas = document.createElement('canvas');
+    const actx = atlasCanvas.getContext('2d');
+    const probeCanvas = document.createElement('canvas');
+    const pctx = probeCanvas.getContext('2d');
+
+    let wPx = 0;
+    let hPx = 0;
+    let dpr = 1;
+    let time = 0;
+    let lastTime = 0;
+    let rAFId = 0;
+    let isIntersecting = false;
+    let isDisposed = false;
+    let isFallback = false;
+
+    let pointerPos: { x: number; y: number } | null = null;
+    let pointerRaw: { x: number; y: number } | null = null;
+    let waveList: Array<{ x: number; y: number; at: number }> = [];
+    let trailList: Array<{ x: number; y: number; at: number }> = [];
+
+    const waveBuffer = new Float32Array(48);
+    const trailBuffer = new Float32Array(32);
+
+    const updateColorUniforms = () => {
+      if (!pctx) return;
+      pctx.fillStyle = getComputedStyle(container).color || '#141414';
+      pctx.fillRect(0, 0, 1, 1);
+      const pixel = pctx.getImageData(0, 0, 1, 1).data;
+      const r = pixel[0] / 255;
+      const g = pixel[1] / 255;
+      const b = pixel[2] / 255;
+      gl.uniform3f(uniforms.color, r, g, b);
+      gl.uniform3f(uniforms.accent, r, g, b);
     };
 
-    const waves: { x: number; y: number; time: number; strength: number }[] = [];
-    for (let i = 0; i < 6; i++) {
-      waves.push({ x: 0, y: 0, time: -100, strength: 0 });
-    }
-    let waveIdx = 0;
+    const render = () => {
+      if (isDisposed || isFallback || !wPx || !hPx) return;
 
-    const addWave = (x: number, y: number, strength = 1.0) => {
-      const now = (performance.now() - startTime) / 1000;
-      waves[waveIdx] = { x, y, time: now, strength };
-      waveIdx = (waveIdx + 1) % 6;
+      waveBuffer.fill(0);
+      waveList = waveList.filter((e) => time - e.at < 4);
+      waveList.forEach((e, idx) => {
+        const dt = time - e.at;
+        const radius = (420 * dt) / (1 + 0.4 * dt);
+        const amp = Math.min(1, dt / 0.08) * Math.exp(-dt / 1.3) * Math.min(1, (4 - dt) / 0.5);
+        waveBuffer.set([e.x, e.y, radius, amp, 0, 0, 0, 0], 8 * idx);
+      });
+
+      trailBuffer.fill(0);
+      trailList = trailList.filter((e) => time - e.at < 0.45);
+      trailList.forEach((e, idx) => {
+        const dt = (time - e.at) / 0.45;
+        trailBuffer.set([e.x, e.y, 28, 0.18 * Math.pow(1 - dt, 2)], 4 * idx);
+      });
+
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uniforms.size, canvas.width, canvas.height);
+      gl.uniform2f(uniforms.cell, 8 * dpr, 18 * dpr);
+      gl.uniform1f(uniforms.dpr, dpr);
+      gl.uniform1f(uniforms.time, time);
+      gl.uniform3f(
+        uniforms.pointer,
+        pointerPos?.x ?? -1000,
+        pointerPos?.y ?? -1000,
+        pointerPos ? 1 : 0
+      );
+      gl.uniform1f(uniforms.activity, trailList.length / 8);
+      gl.uniform2f(uniforms.drift, -8 * time, 4 * time);
+      gl.uniform4fv(uniforms['waves[0]'], waveBuffer);
+      gl.uniform4fv(uniforms['trail[0]'], trailBuffer);
+
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
-    const resize = () => {
-      const parent = canvas.parentElement;
-      width = parent?.clientWidth || window.innerWidth;
-      height = parent?.clientHeight || window.innerHeight;
+    const rebuildAtlas = () => {
+      if (isDisposed || isFallback || !actx) return;
+      const rect = container.getBoundingClientRect();
+      wPx = rect.width;
+      hPx = rect.height;
+      if (wPx <= 0 || hPx <= 0) return;
 
       const baseDpr = window.devicePixelRatio || 1;
-      const budgetDpr = Math.min(baseDpr, 1.5, Math.sqrt(1500000 / Math.max(1, width * height)));
-      const dpr = Math.max(1, budgetDpr);
+      dpr = Math.min(baseDpr, 1.5, Math.sqrt(1500000 / Math.max(1, wPx * hPx)));
 
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      gl.viewport(0, 0, canvas.width, canvas.height);
+      canvas.width = atlasCanvas.width = Math.max(1, Math.round(wPx * dpr));
+      canvas.height = atlasCanvas.height = Math.max(1, Math.round(hPx * dpr));
+
+      actx.scale(dpr, dpr);
+      actx.fillStyle = 'white';
+      actx.font = `400 ${fontSize}px ${getComputedStyle(container).fontFamily || 'sans-serif'}`;
+      actx.textBaseline = 'top';
+
+      const lineH = 1.7 * fontSize;
+      const maxRows = Math.ceil(hPx / lineH);
+      const cols = Math.max(1, Math.floor(wPx / 370));
+      const colW = wPx / cols;
+
+      const measureWidth = (str: string) => actx.measureText(str).width;
+      const maxColTextW = Math.max(1, colW - 40);
+
+      const wrappedLines = CODE_SOURCE.split('\n').flatMap((rawLine) => {
+        const out: string[] = [];
+        let curr = rawLine;
+        let isIndent = false;
+        while (curr && measureWidth(`${isIndent ? '  ' : ''}${curr}`) > maxColTextW) {
+          const prefix = isIndent ? '  ' : '';
+          let endIdx = curr.length;
+          while (endIdx > 1 && measureWidth(prefix + curr.slice(0, endIdx)) > maxColTextW) {
+            endIdx--;
+          }
+          const lastSpace = curr.lastIndexOf(' ', endIdx);
+          if (lastSpace > endIdx / 2) endIdx = lastSpace;
+          out.push(prefix + curr.slice(0, endIdx));
+          curr = curr.slice(endIdx).trimStart();
+          isIndent = true;
+        }
+        return [...out, `${isIndent && curr ? '  ' : ''}${curr}`];
+      });
+
+      for (let c = 0; c < cols; c++) {
+        actx.save();
+        actx.beginPath();
+        actx.rect(c * colW + 20, 0, colW - 40, hPx);
+        actx.clip();
+        const startY = wPx <= 700 ? 112 : 12;
+        for (let r = 0; r < maxRows; r++) {
+          const line = wrappedLines[(r + c * maxRows) % wrappedLines.length];
+          actx.fillText(line, c * colW + 20, startY + r * lineH);
+        }
+        actx.restore();
+      }
+
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas);
+
+      updateColorUniforms();
+      render();
+      container.dataset.renderer = 'webgl';
     };
 
-    resize();
-    window.addEventListener('resize', resize);
+    const loop = (now: number) => {
+      if (now - lastTime >= 1000 / 30) {
+        time += lastTime ? Math.min((now - lastTime) / 1000, 0.064) : 0;
+        lastTime = now;
+        render();
+      }
+      rAFId = requestAnimationFrame(loop);
+    };
 
-    const handlePointerMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
-      pointer.targetX = x;
-      pointer.targetY = y;
-      pointer.targetActive = 1.0;
+    const syncPlayback = () => {
+      cancelAnimationFrame(rAFId);
+      rAFId = 0;
+      lastTime = 0;
 
-      const dx = pointer.targetX - pointer.currentX;
-      const dy = pointer.targetY - pointer.currentY;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist > 80) {
-        addWave(x, y, 0.4);
+      const active = isIntersecting && !document.hidden && !reducedMotionMQ.matches && !isFallback;
+      container.dataset.animated = String(active);
+
+      if (active) {
+        rAFId = requestAnimationFrame(loop);
+      } else {
+        waveList = [];
+        trailList = [];
+        if (!isIntersecting || document.hidden) pointerPos = null;
+        if (isIntersecting && !document.hidden) render();
       }
     };
 
-    const handlePointerDown = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
-      addWave(x, y, 1.0);
+    const getLocalCoords = (e: MouseEvent | PointerEvent) => {
+      const rect = container.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top, at: time };
+    };
+
+    const updatePointerPos = () => {
+      const rect = container.getBoundingClientRect();
+      const relX = (pointerRaw?.x ?? -1000) - rect.left;
+      const relY = (pointerRaw?.y ?? -1000) - rect.top;
+      pointerPos =
+        pointerRaw && relX >= 0 && relX <= rect.width && relY >= 0 && relY <= rect.height
+          ? { x: relX, y: relY }
+          : null;
+      if (reducedMotionMQ.matches) render();
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (!interactive || !isIntersecting) return;
+      pointerRaw = e.pointerType === 'touch' ? null : { x: e.clientX, y: e.clientY };
+      updatePointerPos();
+
+      if (reducedMotionMQ.matches) return;
+
+      const pt = getLocalCoords(e);
+      const last = trailList.at(-1);
+      if (
+        pt.x < 0 ||
+        pt.x > wPx ||
+        pt.y < 0 ||
+        pt.y > hPx ||
+        (last && Math.hypot(pt.x - last.x, pt.y - last.y) < 14)
+      ) {
+        return;
+      }
+      trailList = [...trailList.slice(-7), pt];
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (!interactive || reducedMotionMQ.matches || !isIntersecting) return;
+      const pt = getLocalCoords(e);
+      if (pt.x >= 0 && pt.x <= wPx && pt.y >= 0 && pt.y <= hPx) {
+        waveList = [...waveList.slice(-5), pt];
+      }
     };
 
     const handlePointerLeave = () => {
-      pointer.targetActive = 0.0;
+      pointerRaw = null;
+      pointerPos = null;
+      if (reducedMotionMQ.matches) render();
     };
 
-    const parentEl = canvas.parentElement || window;
-    parentEl.addEventListener('mousemove', handlePointerMove as EventListener);
-    parentEl.addEventListener('mousedown', handlePointerDown as EventListener);
-    parentEl.addEventListener('mouseleave', handlePointerLeave as EventListener);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0].isIntersecting;
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(canvas);
-
-    const render = () => {
-      if (isVisible) {
-        const now = (performance.now() - startTime) / 1000;
-
-        pointer.currentX += (pointer.targetX - pointer.currentX) * 0.15;
-        pointer.currentY += (pointer.targetY - pointer.currentY) * 0.15;
-        pointer.active += (pointer.targetActive - pointer.active) * 0.08;
-
-        gl.useProgram(program);
-
-        gl.uniform2f(uResLoc, canvas.width, canvas.height);
-        gl.uniform3f(uPointerLoc, pointer.currentX, pointer.currentY, pointer.active);
-        gl.uniform1f(uTimeLoc, now);
-
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark' ? 1.0 : 0.0;
-        gl.uniform1f(uDarkLoc, isDark);
-
-        const waveData = new Float32Array(24);
-        for (let i = 0; i < 6; i++) {
-          waveData[i * 4] = waves[i].x;
-          waveData[i * 4 + 1] = waves[i].y;
-          waveData[i * 4 + 2] = waves[i].time;
-          waveData[i * 4 + 3] = waves[i].strength;
-        }
-        gl.uniform4fv(uWavesLoc, waveData);
-
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      }
-
-      animId = requestAnimationFrame(render);
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      isFallback = true;
+      container.dataset.renderer = 'fallback';
+      syncPlayback();
     };
 
-    animId = requestAnimationFrame(render);
+    const resizeObserver = new ResizeObserver(rebuildAtlas);
+    resizeObserver.observe(container);
+
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      isIntersecting = entry.isIntersecting;
+      syncPlayback();
+    });
+    intersectionObserver.observe(container);
+
+    const themeObserver = new MutationObserver(() => {
+      updateColorUniforms();
+      render();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true, capture: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true, capture: true });
+    window.addEventListener('scroll', updatePointerPos, { passive: true });
+    window.addEventListener('blur', handlePointerLeave);
+    document.documentElement.addEventListener('pointerleave', handlePointerLeave);
+    canvas.addEventListener('webglcontextlost', handleContextLost);
+    reducedMotionMQ.addEventListener('change', syncPlayback);
+    document.addEventListener('visibilitychange', syncPlayback);
+
+    rebuildAtlas();
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!isDisposed) rebuildAtlas();
+      });
+    }
 
     return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-      parentEl.removeEventListener('mousemove', handlePointerMove as EventListener);
-      parentEl.removeEventListener('mousedown', handlePointerDown as EventListener);
-      parentEl.removeEventListener('mouseleave', handlePointerLeave as EventListener);
-      observer.disconnect();
-      gl.deleteTexture(atlasTex);
-      gl.deleteBuffer(quadBuffer);
-      gl.deleteProgram(program);
+      isDisposed = true;
+      cancelAnimationFrame(rAFId);
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      themeObserver.disconnect();
+      window.removeEventListener('pointermove', handlePointerMove, true);
+      window.removeEventListener('pointerdown', handlePointerDown, true);
+      window.removeEventListener('scroll', updatePointerPos);
+      window.removeEventListener('blur', handlePointerLeave);
+      document.documentElement.removeEventListener('pointerleave', handlePointerLeave);
+      canvas.removeEventListener('webglcontextlost', handleContextLost);
+      reducedMotionMQ.removeEventListener('change', syncPlayback);
+      document.removeEventListener('visibilitychange', syncPlayback);
+
+      gl.deleteTexture(tex);
+      gl.deleteBuffer(quad);
+      gl.deleteProgram(prog);
+      shadersToDelete.forEach((s) => gl.deleteShader(s));
     };
-  }, []);
+  }, [fontSize, interactive]);
 
   return (
-    <div className="glyph-background" aria-hidden="true">
+    <div
+      ref={containerRef}
+      className={`glyph-background hero-code-background ${className}`}
+      data-slot="glyph-background"
+      aria-hidden="true"
+    >
+      <pre className="glyph-code-fallback">{CODE_SOURCE}</pre>
       <canvas ref={canvasRef} />
     </div>
   );
