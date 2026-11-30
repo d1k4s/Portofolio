@@ -149,7 +149,7 @@ const CODE_SOURCE = `const dwiNafis = {
     mobile: ["Flutter", "Dart", "BLoC", "Riverpod", "SQLite"],
     web: ["React", "TypeScript", "Tailwind CSS", "Vite", "Next.js"],
     aiAndVision: ["Python", "PyTorch", "YOLOv8", "OpenCV", "TensorRT"],
-    backend: ["FastAPI", "Laravel", "PostgreSQL", "Redis", "Docker"]
+    backend: ["FastAPI", "Laravel", "PostgreSQL", "Docker"]
   },
   contact: {
     email: "REDACTED@example.com",
@@ -447,7 +447,7 @@ export const GlyphBackground: React.FC<GlyphBackgroundProps> = ({
       if (reducedMotionMQ.matches) return;
 
       const pt = getLocalCoords(e);
-      const last = trailList.at(-1);
+      const last = trailList[trailList.length - 1];
       if (
         pt.x < 0 ||
         pt.x > wPx ||
