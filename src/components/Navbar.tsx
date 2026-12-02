@@ -103,7 +103,13 @@ export const Navbar: React.FC = () => {
 
             {/* Theme Toggle */}
             <button
-              onClick={toggleTheme}
+              onClick={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                toggleTheme({
+                  x: rect.left + rect.width / 2,
+                  y: rect.top + rect.height / 2,
+                });
+              }}
               className="w-8 h-8 rounded-full flex items-center justify-center text-[#f8f7f4] hover:bg-[#30302d] transition-colors"
               aria-label={theme === 'light' ? t.nav.themeDark : t.nav.themeLight}
             >
