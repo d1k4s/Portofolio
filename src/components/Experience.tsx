@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { useI18n } from '../context/I18nContext';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Plus } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,7 +20,7 @@ export const Experience: React.FC = () => {
     }));
   };
 
-  // Compute curved SVG path dynamically connecting all stop markers
+  // Compute a subtle undulating SVG path through every stop marker.
   useEffect(() => {
     const container = roadmapRef.current;
     if (!container) return;
@@ -39,19 +40,17 @@ export const Experience: React.FC = () => {
 
       if (markers.length < 2) return;
 
-      const isMobile = window.matchMedia('(max-width: 899px)').matches;
+      // Single left-spine timeline at every breakpoint. The small alternating
+      // control-point offset keeps the connecting line alive without letting
+      // it drift into the compact ledger text.
       let d = `M ${markers[0].x} ${markers[0].y}`;
 
       for (let i = 1; i < markers.length; i++) {
         const prev = markers[i - 1];
         const curr = markers[i];
-        if (isMobile) {
-          const midY = (prev.y + curr.y) / 2;
-          d += ` C ${prev.x + 24} ${midY}, ${curr.x - 16} ${midY}, ${curr.x} ${curr.y}`;
-        } else {
-          const midX = (prev.x + curr.x) / 2;
-          d += ` C ${midX} ${prev.y}, ${midX} ${curr.y}, ${curr.x} ${curr.y}`;
-        }
+        const midY = (prev.y + curr.y) / 2;
+        const amplitude = (i % 2 === 0 ? 1 : -1) * 8;
+        d += ` C ${prev.x + amplitude} ${midY}, ${curr.x - amplitude} ${midY}, ${curr.x} ${curr.y}`;
       }
 
       setRoad({ d, width: rect.width, height: rect.height });
@@ -72,18 +71,24 @@ export const Experience: React.FC = () => {
     };
   }, [t]);
 
-  // GSAP ScrollTrigger path draw
+  // GSAP ScrollTrigger path draw. Respect reduced motion by showing the
+  // finished line immediately instead of animating it.
   useEffect(() => {
     const ink = inkPathRef.current;
     const container = roadmapRef.current;
     if (!ink || !container || !road.d) return;
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(ink, { strokeDasharray: 1, strokeDashoffset: 0 });
+      return;
+    }
+
     gsap.set(ink, { strokeDasharray: 1, strokeDashoffset: 1 });
 
     const trigger = ScrollTrigger.create({
       trigger: container,
-      start: 'top 75%',
-      end: 'bottom 85%',
+      start: 'top 78%',
+      end: 'bottom 88%',
       scrub: 1,
       onUpdate: (self) => {
         gsap.to(ink, {
@@ -100,13 +105,11 @@ export const Experience: React.FC = () => {
     };
   }, [road.d]);
 
-  const itemsCount = t.experience.items.length;
-
   return (
-    <section id="experience" className="section-pad border-b border-[var(--sc-border)]">
+    <section id="experience" className="experience-section section-pad border-b border-[var(--sc-border)]">
       <div className="wrap">
         {/* Section Heading */}
-        <div className="mb-10 md:mb-14">
+        <div className="journey-heading">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--sc-ink)]">
             {t.experience.sectionTitle}
           </h2>
@@ -115,12 +118,8 @@ export const Experience: React.FC = () => {
           </p>
         </div>
 
-        {/* Roadmap Container with Dynamic Items Count */}
-        <div
-          ref={roadmapRef}
-          className="journey-roadmap"
-          style={{ '--items-count': itemsCount } as React.CSSProperties}
-        >
+        {/* Compact Ledger Timeline */}
+        <div ref={roadmapRef} className="journey-roadmap">
           {/* Dynamic SVG Road */}
           {road.d && (
             <svg
@@ -145,49 +144,42 @@ export const Experience: React.FC = () => {
             return (
               <article
                 key={item.id}
-                className={`journey-stop ${item.isCurrent ? 'journey-now' : ''}`}
+                className={`journey-stop ${item.isCurrent ? 'journey-now' : ''} ${isExpanded ? 'is-open' : ''}`}
               >
                 <span className="journey-stop-marker" aria-hidden="true">
                   <span />
                 </span>
 
-                <div className="journey-stop-content">
-                  <p className="journey-date">
-                    <span>{item.period}</span>
-                    {item.isCurrent && (
-                      <span className="journey-current">
-                        {t.experience.currentRoleBadge}
-                      </span>
-                    )}
-                  </p>
+                <button
+                  type="button"
+                  className="journey-stop-content"
+                  onClick={() => toggleExpand(item.id)}
+                  aria-expanded={isExpanded}
+                >
+                  <span className="journey-meta">
+                    <span className="journey-period">
+                      <span className="journey-period-full">{item.period}</span>
+                      <span className="journey-period-short">{item.periodShort ?? item.period}</span>
+                      {item.isCurrent && (
+                        <span className="journey-current">
+                          {t.experience.currentRoleBadge}
+                        </span>
+                      )}
+                    </span>
+                    <span className="journey-company">{item.company}</span>
+                  </span>
 
-                  <h3 className="text-xl font-bold text-[var(--sc-ink)] tracking-tight">
-                    {item.role}
-                  </h3>
-                  <p className="text-sm font-semibold text-[var(--sc-ink-soft)] mt-1">
-                    {item.company} &middot; {item.location}
-                  </p>
-                  
-                  <div className="mt-3">
-                    <p
-                      className={`text-sm text-[var(--sc-ink-soft)] leading-relaxed transition-all ${
-                        isExpanded ? '' : 'line-clamp-2'
-                      }`}
-                    >
-                      {item.description}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => toggleExpand(item.id)}
-                      className="mt-2 text-xs font-mono text-[var(--sc-ink)] hover:text-[var(--sc-ink-soft)] inline-flex items-center gap-1 border border-[var(--line)] hover:border-[var(--sc-ink)] rounded px-2.5 py-1 transition-colors"
-                      aria-expanded={isExpanded}
-                    >
-                      <span>
-                        {isExpanded ? t.experience.collapseDetail : t.experience.expandDetail}
-                      </span>
-                    </button>
-                  </div>
-                </div>
+                  <span className="journey-role">{item.role}</span>
+
+                  <span className="journey-extra">
+                    <span className="journey-location">{item.location}</span>
+                    <span className="journey-desc">{item.description}</span>
+                  </span>
+
+                  <span className="journey-chevron" aria-hidden="true">
+                    <Plus size={14} />
+                  </span>
+                </button>
               </article>
             );
           })}

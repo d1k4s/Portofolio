@@ -1,22 +1,59 @@
 import React, { useState, useRef } from 'react';
 import { useI18n } from '../context/I18nContext';
 import { WaveText } from './WaveText';
-import { ArrowUpRight, ArrowRight, GitBranch, ExternalLink, Smartphone, Server, Layers } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  GitBranch,
+  ExternalLink,
+  Smartphone,
+  Server,
+  Layers,
+  X,
+} from 'lucide-react';
 
 export const Projects: React.FC = () => {
   const { lang, t } = useI18n();
-  const [activeId, setActiveId] = useState<string>('asli-wangi-pos');
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [archRoute, setArchRoute] = useState<'client' | 'worker'>('client');
-  const detailsRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  const activeProject = t.projects.items.find((p) => p.id === activeId) || t.projects.items[0];
+  const activeProject = activeId
+    ? t.projects.items.find((p) => p.id === activeId)
+    : undefined;
 
-  const handleSelectProject = (id: string) => {
+  const handleSelectProject = (id: string, el: HTMLElement) => {
     setActiveId(id);
     setArchRoute('client');
-    setTimeout(() => {
-      detailsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 50);
+
+    // Center the chosen card inside the horizontal track only.
+    // Never scroll the page vertically when a project is selected.
+    const track = trackRef.current;
+    if (!track) return;
+
+    const trackRect = track.getBoundingClientRect();
+    const cardRect = el.getBoundingClientRect();
+    const delta =
+      cardRect.left -
+      trackRect.left -
+      (track.clientWidth - cardRect.width) / 2;
+
+    track.scrollTo({
+      left: track.scrollLeft + delta,
+      behavior: 'smooth',
+    });
+  };
+
+  const scrollByCards = (direction: -1 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    track.scrollBy({
+      left: direction * track.clientWidth * 0.85,
+      behavior: 'smooth',
+    });
   };
 
   return (
@@ -45,78 +82,113 @@ export const Projects: React.FC = () => {
           </a>
         </div>
 
-        {/* 3D Folders Grid */}
-        <div className="project-folder-grid">
-          {t.projects.items.map((proj) => {
-            const isSelected = activeId === proj.id;
-            return (
-              <button
-                key={proj.id}
-                type="button"
-                className="project-folder wave-target"
-                aria-expanded={isSelected}
-                onClick={() => handleSelectProject(proj.id)}
-              >
-                <div className="folder-scene">
-                  <div className="folder-back" />
-                  
-                  {/* Paper 1: angled back */}
-                  <div className="folder-paper folder-paper-back">
-                    <span className="text-[10px] uppercase tracking-wider text-[var(--sc-ink-soft)]">
-                      {proj.category}
+        {/* Horizontal Project Folders Carousel */}
+        <div className="project-carousel">
+          <div
+            ref={trackRef}
+            className="project-carousel-track"
+            role="region"
+            aria-label={lang === 'id' ? 'Daftar karya terpilih' : 'Selected works list'}
+            tabIndex={0}
+          >
+            {t.projects.items.map((proj) => {
+              const isSelected = activeId === proj.id;
+              return (
+                <button
+                  key={proj.id}
+                  type="button"
+                  className={`project-folder wave-target${isSelected ? ' is-selected' : ''}`}
+                  aria-expanded={isSelected}
+                  aria-controls="project-case-study"
+                  onClick={(event) => handleSelectProject(proj.id, event.currentTarget)}
+                >
+                  <div className="folder-scene">
+                    <div className="folder-back" />
+
+                    {/* Paper 1: angled back */}
+                    <div className="folder-paper folder-paper-back">
+                      <span className="text-[10px] uppercase tracking-wider text-[var(--sc-ink-soft)]">
+                        {proj.category}
+                      </span>
+                      <p className="line-clamp-2 text-xs font-semibold text-[var(--sc-ink)]">
+                        {proj.title}
+                      </p>
+                    </div>
+
+                    {/* Paper 2: image preview */}
+                    <div className="folder-paper folder-paper-preview">
+                      <img
+                        src={proj.image}
+                        alt={proj.title}
+                        loading="lazy"
+                      />
+                    </div>
+
+                    {/* Paper 3: front lines */}
+                    <div className="folder-paper folder-paper-front">
+                      <div className="folder-paper-lines" />
+                    </div>
+
+                    {/* Front translucent flap */}
+                    <div className="folder-front">
+                      <span className="folder-front-title">{proj.title}</span>
+                      <span className="folder-open-icon">
+                        <ArrowUpRight size={18} />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="folder-caption">
+                    <span>{proj.category}</span>
+                    <span className="folder-caption-action">
+                      {lang === 'id' ? 'Buka studi kasus' : 'Explore case study'} &rarr;
                     </span>
-                    <p className="line-clamp-2 text-xs font-semibold text-[var(--sc-ink)]">
-                      {proj.title}
-                    </p>
                   </div>
+                </button>
+              );
+            })}
+          </div>
 
-                  {/* Paper 2: image preview */}
-                  <div className="folder-paper folder-paper-preview">
-                    <img
-                      src={proj.image}
-                      alt={proj.title}
-                      loading="lazy"
-                    />
-                  </div>
-
-                  {/* Paper 3: front lines */}
-                  <div className="folder-paper folder-paper-front">
-                    <div className="folder-paper-lines" />
-                  </div>
-
-                  {/* Front translucent flap */}
-                  <div className="folder-front">
-                    <span className="folder-front-title">{proj.title}</span>
-                    <span className="folder-open-icon">
-                      <ArrowUpRight size={18} />
-                    </span>
-                  </div>
-                </div>
-
-                <div className="folder-caption">
-                  <span>{proj.category}</span>
-                  <span className="folder-caption-action">
-                    {lang === 'id' ? 'Buka studi kasus' : 'Explore case study'} &rarr;
-                  </span>
-                </div>
-              </button>
-            );
-          })}
+          <div className="project-carousel-controls">
+            <button type="button" onClick={() => scrollByCards(-1)} aria-label={lang === 'id' ? 'Karya sebelumnya' : 'Previous project'}>
+              <ChevronLeft size={18} />
+            </button>
+            <button type="button" onClick={() => scrollByCards(1)} aria-label={lang === 'id' ? 'Karya berikutnya' : 'Next project'}>
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
+
+        {!activeProject && (
+          <p className="project-select-hint">
+            {lang === 'id'
+              ? 'Pilih salah satu karya di atas untuk membuka studi kasusnya.'
+              : 'Select a project above to open its case study.'}
+          </p>
+        )}
 
         {/* Selected Project Case Study / Details Panel */}
         {activeProject && (
-          <div ref={detailsRef} className="project-details-panel">
-            <div className="flex items-center justify-between pb-6 mb-6 border-b border-[var(--line)]">
-              <span className="text-xs uppercase font-bold tracking-wider text-[var(--sc-ink-soft)]">
+          <div
+            id="project-case-study"
+            key={activeProject.id}
+            className="project-details-panel"
+          >
+            <div className="project-panel-head">
+              <span className="project-panel-meta">
                 {lang === 'id' ? 'Studi Kasus Proyek Terbuka' : 'Open Project Case Study'}
               </span>
-              <button
-                onClick={() => detailsRef.current?.scrollIntoView({ behavior: 'smooth' })}
-                className="text-xs font-semibold text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] flex items-center gap-1"
-              >
-                <span>{activeProject.title}</span>
-              </button>
+              <div className="project-panel-head-right">
+                <span className="project-panel-title">{activeProject.title}</span>
+                <button
+                  type="button"
+                  onClick={() => setActiveId(null)}
+                  className="project-panel-close"
+                  aria-label={lang === 'id' ? 'Tutup studi kasus' : 'Close case study'}
+                >
+                  <X size={14} />
+                </button>
+              </div>
             </div>
 
             <article className="project-study">
@@ -190,13 +262,7 @@ export const Projects: React.FC = () => {
                   <div>
                     <dt>{lang === 'id' ? 'Sebelumnya / Manual' : 'Before · Baseline'}</dt>
                     <dd className="text-[var(--sc-ink-soft)]">
-                      {activeProject.id === 'asli-wangi-pos'
-                        ? '~2-3% Fee'
-                        : activeProject.id === 'sari-wangi-sync'
-                        ? 'Manual Stock'
-                        : activeProject.id === 'sultan-farm-vision'
-                        ? 'Manual Count'
-                        : 'Manual Steps'}
+                      {activeProject.before ?? 'Manual'}
                     </dd>
                   </div>
                   <ArrowRight size={24} className="text-[var(--sc-ink-soft)] flex-shrink-0" />
@@ -210,7 +276,7 @@ export const Projects: React.FC = () => {
 
                 {/* Interactive Architecture Routing Exhibit */}
                 <div className="architecture-exhibit">
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="text-xs font-bold uppercase tracking-wider text-[var(--sc-ink-soft)]">
                       {lang === 'id' ? 'Simulasi Alur Arsitektur' : 'Architecture Route Simulation'}
                     </span>

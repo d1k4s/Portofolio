@@ -34,6 +34,65 @@ export const Hero: React.FC = () => {
 
   const roles = lang === 'id' ? FOCUS_ROLES_ID : FOCUS_ROLES_EN;
 
+  // Hide the hero footer (©2026 + running role text) as soon as the user
+  // scrolls, and whenever either text block starts overlapping the portrait.
+  const syncHeroFooterRef = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    const hero = sectionRef.current?.querySelector<HTMLElement>('.hero');
+    if (!hero) return;
+
+    const overlaps = (el: Element | null, portrait: Element) => {
+      if (!el) return false;
+      const a = el.getBoundingClientRect();
+      const b = portrait.getBoundingClientRect();
+      const gap = 16;
+      return (
+        a.left < b.right + gap &&
+        a.right > b.left - gap &&
+        a.top < b.bottom &&
+        a.bottom > b.top
+      );
+    };
+
+    // Once a collision happens at a given viewport width, keep the footer
+    // hidden at that width. This prevents the typewriter from making the
+    // footer flicker in and out as the role text grows and shrinks.
+    let lockedWidth: number | null = null;
+
+    const syncFooter = () => {
+      const portrait = hero.querySelector('.hero-portrait-link');
+      if (!portrait) return;
+
+      const width = window.innerWidth;
+      const collideNow =
+        overlaps(hero.querySelector('.hero-focus'), portrait) ||
+        overlaps(hero.querySelector('.hero-year'), portrait);
+
+      if (collideNow) lockedWidth = width;
+
+      const collide = collideNow || lockedWidth === width;
+
+      hero.classList.toggle('hero-footer-hidden', window.scrollY > 24);
+      hero.classList.toggle('hero-footer-collide', collide);
+    };
+
+    syncHeroFooterRef.current = syncFooter;
+    syncFooter();
+    window.addEventListener('scroll', syncFooter, { passive: true });
+    window.addEventListener('resize', syncFooter);
+    document.fonts.ready.then(syncFooter);
+
+    return () => {
+      window.removeEventListener('scroll', syncFooter);
+      window.removeEventListener('resize', syncFooter);
+    };
+  }, []);
+
+  useEffect(() => {
+    syncHeroFooterRef.current();
+  }, [displayText]);
+
   // Typewriter effect in hero footer
   useEffect(() => {
     const current = roles[roleIndex % roles.length];

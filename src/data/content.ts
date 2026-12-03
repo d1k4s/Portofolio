@@ -5,6 +5,7 @@ export interface ProjectItem {
   tagline: string;
   description: string;
   outcome: string;
+  before?: string;
   stack: string[];
   image: string;
   links: {
@@ -17,6 +18,7 @@ export interface ProjectItem {
 export interface ExperienceItem {
   id: string;
   period: string;
+  periodShort?: string;
   isCurrent?: boolean;
   role: string;
   company: string;
@@ -193,7 +195,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
     },
     projects: {
       sectionTitle: "Karya Terpilih.",
-      sectionSubtitle: "Studi kasus implementasi nyata dalam otomasi industri, point-of-sale transaksi cepat, dan sistem cerdas.",
+      sectionSubtitle: "Studi kasus implementasi nyata dalam aplikasi mobile, otomasi inventaris, platform web, dan sistem IoT.",
       githubLabel: "Lihat Semua di GitHub",
       detailsLabel: "Detail Kasus",
       sourceLabel: "Kode Sumber",
@@ -201,12 +203,13 @@ export const content: Record<'id' | 'en', ContentDict> = {
       items: [
         {
           id: "asli-wangi-pos",
-          title: "Asli Wangi POS Engine",
-          category: "Mobile & Offline-First POS",
-          tagline: "Sistem Kasir Offline-First Berlatensi Rendah",
-          description: "Aplikasi kasir multi-cabang dengan arsitektur sinkronisasi batch latar belakang. Tetap beroperasi 100% tanpa jaringan internet dan melakukan rekonsiliasi data otomatis saat koneksi pulih tanpa menimbulkan race conditions.",
-          outcome: "Memangkas waktu antrian kasir hingga 40% dan mencegah kehilangan data transaksi selama downtime jaringan.",
-          stack: ["Flutter", "Dart", "SQLite", "Laravel REST API", "Printer Thermal ESC/POS"],
+          title: "Aplikasi POS Asli Wangi",
+          category: "Aplikasi Mobile",
+          tagline: "Sistem POS Offline-First Berlatensi Rendah",
+          description: "Point of sale multi-cabang yang dirancang dengan antrean SQLite lokal dan sinkronisasi latar belakang bebas konflik. Tetap beroperasi lancar saat jaringan terputus total.",
+          outcome: "Memangkas waktu tunggu antrean kasir hingga 40% dan menghilangkan selisih rekonsiliasi stok.",
+          before: "Antrean & Rekap Manual (Fee 2–3%)",
+          stack: ["Flutter", "Supabase", "WebHook", "Payment Gateway Internal", "Thermal ESC/POS"],
           image: "/projects/pos.png",
           links: {
             github: "https://github.com/REDACTED",
@@ -214,27 +217,73 @@ export const content: Record<'id' | 'en', ContentDict> = {
           },
         },
         {
-          id: "vision-defect-inspector",
-          title: "Industrial Defect Inspector",
-          category: "Edge AI & Computer Vision",
-          tagline: "Inspeksi Visual Cacat Produksi Real-time",
-          description: "Sistem computer vision terintegrasi pada jalur konveyor untuk mendeteksi anomali produk secara real-time pada 60 FPS menggunakan model YOLOv8 yang dioptimalkan untuk perangkat tepi mini PC.",
-          outcome: "Mencapai akurasi deteksi 94.6% dengan latensi inferensi di bawah 45 milidetik per frame.",
-          stack: ["Python", "YOLOv8", "OpenCV", "FastAPI", "Electron GUI"],
-          image: "/projects/defect.png",
+          id: "sari-wangi-inventory",
+          title: "Aplikasi Mobile & Desktop Sari Wangi",
+          category: "Aplikasi Mobile & Desktop",
+          tagline: "Manajemen Inventaris Kolaboratif",
+          description: "Aplikasi mobile lintas platform untuk pelacakan inventaris real-time dan kolaborasi antar anggota tim.",
+          outcome: "Meningkatkan akurasi inventaris hingga 35% dan mengurangi kesalahan input data manual.",
+          before: "Pencatatan Stok Manual",
+          stack: ["Flutter", "Javascript", "Firebase", "Electron"],
+          image: "/projects/sariwangi-desktop.png",
+          links: {
+            github: "https://github.com/REDACTED",
+            demo: "https://github.com/REDACTED",
+          },
+        },
+        {
+          id: "studyo.io-internship",
+          title: "Magang Studyo.io",
+          category: "Magang Mobile",
+          tagline: "Mobile Developer",
+          description: "Mendapatkan pengalaman langsung dalam pengembangan aplikasi mobile menggunakan Flutter dan Dart, dengan fokus pada state management dan desain UI/UX.",
+          outcome: "Mengembangkan aplikasi mobile fungsional dan berkontribusi pada proses pengembangan tim.",
+          before: "Pengembangan Mobile Manual",
+          stack: ["Flutter", "Dart", "BLoC", "Riverpod", "SQLite"],
+          image: "/projects/studyo.png",
+          links: {
+            github: "https://github.com/REDACTED",
+            demo: "https://github.com/REDACTED",
+          },
+        },
+        {
+          id: "datainsXbrin-internship",
+          title: "Platform Web Pertanian Cerdas",
+          category: "Magang Website & Machine Learning",
+          tagline: "Otomasi Tabulasi Statistik & Analitik",
+          description: "Memprediksi perubahan lingkungan akibat krisis iklim untuk menentukan jenis tanaman pangan menggunakan analitik big data.",
+          outcome: "Aplikasi web yang mengidentifikasi komoditas pangan optimal per lahan dan memprediksi hasil panen dengan algoritma Random Forest.",
+          before: "Tabulasi Statistik Manual",
+          stack: ["Laravel", "Laragon", "Random Forest", "Machine Learning"],
+          image: "/projects/smartagri.png",
           links: {
             github: "https://github.com/REDACTED",
           },
         },
         {
-          id: "smart-analytics-dashboard",
-          title: "BPS Data Intelligence Hub",
-          category: "Data Engineering & Dashboard",
-          tagline: "Platform Analitik dan Otomasi Tabulasi Statistik",
-          description: "Pipeline agregasi dan pembersihan data survei otomatis berskala regional, dilengkapi antarmuka web interaktif untuk visualisasi indikator makroekonomi dan kependudukan.",
-          outcome: "Mempercepat siklus validasi dan publikasi data statistik dari mingguan menjadi harian.",
-          stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Tailwind CSS"],
-          image: "/projects/analytics.png",
+          id: "sultanfarm-internship",
+          title: "Sistem Investasi & Monitoring Ternak Domba Real-Time",
+          category: "Magang Website, Mobile & IoT",
+          tagline: "Investasi & Monitoring Ternak yang Transparan",
+          description: "Kolaborasi agritech Matching Fund yang menghubungkan investor dengan peternak domba lokal melalui bagi hasil syariah. Dilengkapi portal investasi digital terintegrasi sensor IoT untuk memantau berat, kesehatan, dan kondisi kandang ternak secara real-time.",
+          outcome: "Meluncurkan dashboard investor langsung dengan telemetri ternak real-time dan pelaporan keuangan syariah otomatis, meningkatkan transparansi investor dan mengomersialkan riset IoT akademik.",
+          before: "Pencatatan Ternak Manual",
+          stack: ["React/Next.js", "Laravel/Node.js", "PostgreSQL", "MQTT", "WebSockets", "ESP32 (IoT)", "Payment Gateway API"],
+          image: "/projects/sultanfarm.png",
+          links: {
+            github: "https://github.com/REDACTED",
+          },
+        },
+        {
+          id: "porto-freelance",
+          title: "Portofolio Editor Film & Pascaproduksi",
+          category: "Website Freelance",
+          tagline: "Showcase Editing Film & Video Interaktif dengan Konsultasi WhatsApp Langsung",
+          description: "Portofolio digital bergaya editorial untuk Satrya Sabil W., seorang Digital Imaging Technician (DIT) dan Editor Video asal Jember. Situs ini menata dua tahun karya pascaproduksi—dari film layar lebar dan video klip hingga iklan layanan masyarakat—dalam grid yang rapi dan mudah dipindai, sekaligus mengarahkan calon klien ke alur konsultasi proyek.",
+          outcome: "Showcase proyek terstruktur, proses lead generation yang lebih ringkas, serta kredibilitas dan social proof.",
+          before: "Portofolio Manual / Google Drive",
+          stack: ["React/Next.js", "Custom CSS", "WhatsApp Click-to-Chat API", "Vercel"],
+          image: "/projects/porto.png",
           links: {
             github: "https://github.com/REDACTED",
           },
@@ -252,6 +301,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "sultan-farm",
           period: "September 2023 – Desember 2023",
+          periodShort: "Sep 2023 – Des 2023",
           isCurrent: false,
           role: "Computer Vision & Edge AI Engineer",
           company: "CV Sultan Farm MSIB",
@@ -261,6 +311,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "intern-datains",
           period: "Agustus 2024 – Januari 2025",
+          periodShort: "Agu 2024 – Jan 2025",
           isCurrent: false,
           role: "AI & Web Developer",
           company: "PT DataIns X BRIN",
@@ -270,6 +321,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "remote-studyo",
           period: "Desember 2024 – Agustus 2025",
+          periodShort: "Des 2024 – Agu 2025",
           isCurrent: false,
           role: "Mobile Developer Intern",
           company: "Studyo.io",
@@ -279,6 +331,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "freelance-sariwangi",
           period: "Februari 2026 – April 2026",
+          periodShort: "Feb 2026 – Apr 2026",
           isCurrent: false,
           role: "Collaborative Asset & Inventory Management System",
           company: "Sari Wangi Parfume",
@@ -288,6 +341,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "freelance-asliwangi",
           period: "Juni 2026 – Agustus 2026",
+          periodShort: "Jun 2026 – Agu 2026",
           isCurrent: false,
           role: "Mobile POS Cashier Application",
           company: "Asli Wangi Parfume",
@@ -297,6 +351,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "polije-grad",
           period: "2021 — 2026",
+          periodShort: "2021 – 2026",
           isCurrent: false,
           role: "Sarjana Terapan Teknik Informatika",
           company: "Politeknik Negeri Jember (POLIJE)",
@@ -306,6 +361,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "porto-freelance",
           period: "Oktober 2026 – November 2026",
+          periodShort: "Okt 2026 – Nov 2026",
           isCurrent: false,
           role: "Freelance Website",
           company: "Personal Branding",
@@ -315,6 +371,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "makanlai-freelance",
           period: "September 2026 – Sekarang",
+          periodShort: "Sep 2026 – Sekarang",
           isCurrent: true,
           role: "Freelance Website",
           company: "MakanLai by Rafla",
@@ -375,7 +432,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           id: "top-projects",
           label: "Apa saja proyek unggulannya?",
           query: "Apa proyek unggulan yang pernah dibangun oleh Dwi?",
-          answer: "Dua proyek paling menonjol:\n• **Asli Wangi POS Engine:** Sistem kasir multiplatform offline-first dengan sinkronisasi background aman tanpa race conditions.\n• **Industrial Defect Inspector:** Deteksi kecacatan visual produk real-time pada 60 FPS menggunakan YOLOv8 teroptimasi di edge mini-PC.",
+          answer: "Dua proyek paling menonjol:\n• **Aplikasi POS Asli Wangi:** Sistem kasir mobile offline-first dengan sinkronisasi background aman tanpa race conditions.\n• **Sistem Investasi & Monitoring Ternak Domba:** Platform agritech berbasis IoT dengan dashboard investor real-time dan pelaporan keuangan syariah otomatis.",
         },
         {
           id: "contact-how",
@@ -456,7 +513,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
     },
     projects: {
       sectionTitle: "Selected Works.",
-      sectionSubtitle: "Case studies in industrial manufacturing automation, high-speed point-of-sale engines, and statistical platforms.",
+      sectionSubtitle: "Case studies in mobile applications, inventory automation, web platforms, and IoT systems.",
       githubLabel: "Browse All on GitHub",
       detailsLabel: "Case Study",
       sourceLabel: "Source Code",
@@ -469,7 +526,8 @@ export const content: Record<'id' | 'en', ContentDict> = {
           tagline: "Low-Latency Offline-First POS System",
           description: "Multi-branch point of sale engineered around local SQLite queues and conflict-free background synchronization. Operates smoothly during total network blackouts.",
           outcome: "Decreased checkout queue wait times by 40% and eradicated inventory reconciliation discrepancies.",
-          stack: ["Flutter", "Supabase", "WebHook", "Internal Payment Gateaway", "Thermal ESC/POS"],
+          before: "Manual Queue & Stock Recap (2–3% Fee)",
+          stack: ["Flutter", "Supabase", "WebHook", "Internal Payment Gateway", "Thermal ESC/POS"],
           image: "/projects/pos.png",
           links: {
             github: "https://github.com/REDACTED",
@@ -483,6 +541,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           tagline: "Collaborative Inventory Management",
           description: "A cross-platform mobile application designed for real-time inventory tracking and collaboration among team members.",
           outcome: "Improved inventory accuracy by 35% and reduced manual data entry errors.",
+          before: "Manual Stock Records",
           stack: ["Flutter", "Javascript", "Firebase", "Electron"],
           image: "/projects/sariwangi-desktop.png",
           links: {
@@ -497,6 +556,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           tagline: "Mobile Developer",
           description: "Gained hands-on experience in mobile app development using Flutter and Dart, focusing on state management and UI/UX design.",
           outcome: "Developed a functional mobile application and contributed to the team's development process.",
+          before: "Manual Mobile Development",
           stack: ["Flutter", "Dart", "BLoC", "Riverpod", "SQLite"],
           image: "/projects/studyo.png",
           links: {
@@ -511,7 +571,8 @@ export const content: Record<'id' | 'en', ContentDict> = {
           tagline: "Statistical Tabulation & Analytics Automation",
           description: "Predicting Environmental Changes Due to the Climate Crisis for Determining Food Crop Types Using Big-Data Analytics.",
           outcome: "A web application that identifies the optimal food crops for each field and predicts crop yields using the Random Forest algorithm.",
-          stack: ["Larafile", "Laragon", "Random Florest", "Machine learning"],
+          before: "Manual Statistical Tabulation",
+          stack: ["Laravel", "Laragon", "Random Forest", "Machine Learning"],
           image: "/projects/smartagri.png",
           links: {
             github: "https://github.com/REDACTED",
@@ -519,11 +580,12 @@ export const content: Record<'id' | 'en', ContentDict> = {
         },
         {
           id: "sultanfarm-internship",
-          title: "Sheep Inveestment & Realtime Monitoring System",
+          title: "Sheep Investment & Realtime Monitoring System",
           category: "Internship Website, Mobile & IoT",
-          tagline: "Transparant Livestock Investment & Monitoring",
-          description: " Matching Fund agritech collaboration connecting investors with local sheep farmers via Sharia profit-sharing. Features a digital investment portal integrated with IoT sensors to monitor livestock weight, health, and barn conditions in real time.",
+          tagline: "Transparent Livestock Investment & Monitoring",
+          description: "Matching Fund agritech collaboration connecting investors with local sheep farmers via Sharia profit-sharing. Features a digital investment portal integrated with IoT sensors to monitor livestock weight, health, and barn conditions in real time.",
           outcome: "Launched a live investor dashboard with real-time livestock telemetry and automated Sharia financial reporting, boosting investor transparency and commercializing academic IoT research.",
+          before: "Manual Livestock Records",
           stack: [ "React/Next.js", "Laravel/Node.js", "PostgreSQL", "MQTT", "WebSockets", "ESP32 (IoT)", "Payment Gateway API" ],
           image: "/projects/sultanfarm.png",
           links: {
@@ -537,6 +599,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           tagline: "Interactive Film & Video Editing Showcase with Direct WhatsApp Consultation",
           description: "A sleek, editorial style digital portfolio designed for Satrya Sabil W., a Jember based Digital Imaging Technician (DIT) and Video Editor. The site organizes two years of post-production work ranging from feature films and music videos to public service announcements into a clean, scannable grid while funneling potential clients directly into a custom project consultation flow.",
           outcome: "Structured Project Showcase, Streamlined Lead Generation and Credibility & Social Proof.",
+          before: "Manual Portfolio / Google Drive",
           stack: [ "React/Next.js", "Custom CSS", "WhatsApp Click-to-Chat API", "Vercel"],
           image: "/projects/porto.png",
           links: {
@@ -556,6 +619,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "sultan-farm",
           period: "September 2023 – December 2023",
+          periodShort: "Sep 2023 – Dec 2023",
           isCurrent: false,
           role: "Computer Vision & Edge AI Engineer",
           company: "CV Sultan Farm MSIB",
@@ -565,6 +629,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "intern-datains",
           period: "August 2024 – January 2025",
+          periodShort: "Aug 2024 – Jan 2025",
           isCurrent: false,
           role: "AI & Web Developer",
           company: "PT DataIns X BRIN",
@@ -574,6 +639,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "remote-studyo",
           period: "December 2024 – August 2025",
+          periodShort: "Dec 2024 – Aug 2025",
           isCurrent: false,
           role: "Mobile Developer Intern",
           company: "Studyo.io",
@@ -583,6 +649,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "freelance-sariwangi",
           period: "February 2026 – April 2026",
+          periodShort: "Feb 2026 – Apr 2026",
           isCurrent: false,
           role: "Collaborative Asset & Inventory Management System",
           company: "Sari Wangi Parfume",
@@ -592,6 +659,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "freelance-asliwangi",
           period: "June 2026 – August 2026",
+          periodShort: "Jun 2026 – Aug 2026",
           isCurrent: false,
           role: "Mobile POS Cashier Application",
           company: "Asli Wangi Parfume",
@@ -601,6 +669,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "polije-grad",
           period: "2021 — 2026",
+          periodShort: "2021 – 2026",
           isCurrent: false,
           role: "Bachelor of Applied Science in Informatics Engineering",
           company: "State Polytechnic of Jember (POLIJE)",
@@ -610,6 +679,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "porto-freelance",
           period: "October 2026 – November 2026",
+          periodShort: "Oct 2026 – Nov 2026",
           isCurrent: false,
           role: "Freelance Website",
           company: "Personal Branding",
@@ -619,6 +689,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         {
           id: "makanlai-freelance",
           period: "September 2026 – Present",
+          periodShort: "Sep 2026 – Present",
           isCurrent: true,
           role: "Freelance Website",
           company: "MakanLai by Rafla",
@@ -679,7 +750,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           id: "top-projects",
           label: "Key featured projects?",
           query: "What are Dika's most impressive projects?",
-          answer: "Highlights include:\n• **Asli Wangi POS Engine:** An offline-first multiplatform POS system with atomic SQLite queuing and zero-conflict sync.\n• **Industrial Defect Inspector:** A 60 FPS real-time manufacturing anomaly detector powered by quantized YOLOv8 models running on edge mini-PCs.",
+          answer: "Highlights include:\n• **Asli Wangi POS Application:** An offline-first mobile POS with conflict-free background synchronization.\n• **Sheep Investment & Monitoring System:** An IoT agritech platform with a live investor dashboard and automated Sharia reporting.",
         },
         {
           id: "contact-how",
