@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useI18n } from '../context/I18nContext';
 import { WaveText } from './WaveText';
 import {
@@ -19,17 +19,51 @@ export const Projects: React.FC = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [archRoute, setArchRoute] = useState<'client' | 'worker'>('client');
   const trackRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const activeProject = activeId
     ? t.projects.items.find((p) => p.id === activeId)
     : undefined;
 
+  // Scroll the freshly opened case study into view. The panel only mounts
+  // after activeId is set, so this runs once its ref is attached.
+  useEffect(() => {
+    if (!activeId) return;
+
+    const panel = panelRef.current;
+    if (!panel) return;
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    // Measure from layout offsets (not getBoundingClientRect) because the
+    // panel plays a translateY entrance animation; measuring its live rect
+    // would make the scroll land ~14px off once the animation settles.
+    let top = 0;
+    let node: HTMLElement | null = panel;
+    while (node) {
+      top += node.offsetTop;
+      node = node.offsetParent as HTMLElement | null;
+    }
+
+    const scrollPadding =
+      parseFloat(
+        getComputedStyle(document.documentElement).scrollPaddingTop
+      ) || 0;
+
+    window.scrollTo({
+      top: Math.max(0, top - scrollPadding),
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+  }, [activeId]);
+
   const handleSelectProject = (id: string, el: HTMLElement) => {
     setActiveId(id);
     setArchRoute('client');
 
-    // Center the chosen card inside the horizontal track only.
-    // Never scroll the page vertically when a project is selected.
+    // Center the chosen card inside the horizontal track. The vertical
+    // scroll to the opened case study is handled by the effect above.
     const track = trackRef.current;
     if (!track) return;
 
@@ -170,6 +204,7 @@ export const Projects: React.FC = () => {
         {/* Selected Project Case Study / Details Panel */}
         {activeProject && (
           <div
+            ref={panelRef}
             id="project-case-study"
             key={activeProject.id}
             className="project-details-panel"
@@ -245,11 +280,11 @@ export const Projects: React.FC = () => {
                 <dl className="case-study-facts">
                   <div>
                     <dt>{lang === 'id' ? 'Peran' : 'Role'}</dt>
-                    <dd>{lang === 'id' ? 'Lead Engineer & Developer' : 'Lead Engineer & Developer'}</dd>
+                    <dd>{lang === 'id' ? 'Project Lead & Developer' : 'Project Lead & Developer'}</dd>
                   </div>
                   <div>
                     <dt>{lang === 'id' ? 'Cakupan' : 'Ownership'}</dt>
-                    <dd>{lang === 'id' ? 'Analisis, Arsitektur, Implementasi & UAT' : 'End-to-End Architecture & Delivery'}</dd>
+                    <dd>{lang === 'id' ? 'Analisis Kebutuhan, UI/UX Design, Development, Integrasi, Testing' : 'End to End Architecture & Delivery'}</dd>
                   </div>
                   <div>
                     <dt>{lang === 'id' ? 'Teknologi' : 'Stack'}</dt>
@@ -281,7 +316,7 @@ export const Projects: React.FC = () => {
                       {lang === 'id' ? 'Simulasi Alur Arsitektur' : 'Architecture Route Simulation'}
                     </span>
                     <span className="text-[11px] text-[var(--sc-ink-soft)]">
-                      {archRoute === 'client' ? 'Client / Edge Stream' : 'Backend & Webhook Stream'}
+                      {archRoute === 'client' ? 'Client / Edge Stream' : 'Database & Webhook'}
                     </span>
                   </div>
 
@@ -292,7 +327,7 @@ export const Projects: React.FC = () => {
                       onClick={() => setArchRoute('client')}
                     >
                       <Smartphone size={14} />
-                      <span>{lang === 'id' ? 'Frontend / Edge Layer' : 'Frontend / Edge Layer'}</span>
+                      <span>{lang === 'id' ? 'Frontend' : 'Frontend'}</span>
                     </button>
                     <button
                       type="button"
@@ -300,7 +335,7 @@ export const Projects: React.FC = () => {
                       onClick={() => setArchRoute('worker')}
                     >
                       <Server size={14} />
-                      <span>{lang === 'id' ? 'Cloud & Webhook Sync' : 'Cloud & Webhook Sync'}</span>
+                      <span>{lang === 'id' ? 'Backend' : 'Backend'}</span>
                     </button>
                   </div>
 
@@ -309,13 +344,13 @@ export const Projects: React.FC = () => {
                       <span>
                         {archRoute === 'client'
                           ? 'Input: User Touch / Camera Stream'
-                          : 'Input: Bank QRIS Webhook / DB Listener'}
+                          : 'Input: Webhook / DB Listener'}
                       </span>
                     </div>
                     <div className="diagram-stem" />
                     <div className="router-node">
                       <strong>
-                        {archRoute === 'client' ? 'Local State / Model Inference' : 'Async Real-Time Dispatcher'}
+                        {archRoute === 'client' ? 'Local State / Model Inference / Cloud State' : 'Async Real-Time Dispatcher'}
                       </strong>
                     </div>
 
@@ -326,7 +361,7 @@ export const Projects: React.FC = () => {
                           <span>Client Engine</span>
                         </div>
                         <span className="text-[11px] text-[var(--sc-ink-soft)]">
-                          Flutter UI / Electron / YOLO Edge
+                          Mobile / Desktop / Website 
                         </span>
                       </div>
 
@@ -336,7 +371,7 @@ export const Projects: React.FC = () => {
                           <span>Sync Engine</span>
                         </div>
                         <span className="text-[11px] text-[var(--sc-ink-soft)]">
-                          Firebase / Supabase / Python API
+                          Cloud / SQLite / Webhook 
                         </span>
                       </div>
                     </div>

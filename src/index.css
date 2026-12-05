@@ -1085,7 +1085,8 @@ body::before {
   border-top: 1px solid var(--line);
   margin-top: 40px;
   padding-top: 36px;
-  scroll-margin-top: 100px;
+  /* No extra scroll-margin: html already has scroll-padding-top: 100px,
+     and doubling both pushed the panel 200px below the viewport top. */
   animation: caseStudyIn 0.35s var(--ease) both;
 }
 
@@ -1202,17 +1203,6 @@ body::before {
   container-type: inline-size;
 }
 
-@container (max-width: 560px) {
-  .case-study-impact {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-  .case-study-impact > svg {
-    transform: rotate(90deg);
-  }
-}
-
 .case-study-facts {
   border-block: 1px solid var(--line);
   gap: 16px;
@@ -1237,20 +1227,26 @@ body::before {
   font-weight: 600;
 }
 
-/* Fix text crop in Case Study Impact: allow full wrapping and responsive scale */
+/* Before / After impact comparison: wide columns keep both states on one
+   row with the arrow centered; narrow columns stack them (container query
+   below). flex-wrap stays off so the arrow never sits alone on its own row. */
 .case-study-impact {
   border-block: 1px solid var(--line);
-  align-items: flex-start;
-  gap: clamp(16px, 2.5vw, 36px);
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 20px);
   margin: 24px 0 16px;
   padding-block: 20px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .case-study-impact > div {
-  flex: 1 1 200px;
+  flex: 1 1 0;
   min-width: 0;
+}
+
+.case-study-impact > svg {
+  flex-shrink: 0;
 }
 
 .case-study-impact dt {
@@ -1270,6 +1266,22 @@ body::before {
   font-size: clamp(20px, 2vw, 28px);
   font-weight: 700;
   line-height: 1.25;
+}
+
+/* Stack Before/After once the study column gets narrow. This must come
+   after the base rules above so the tight gap actually wins the cascade
+   (the desktop study column is ~539px, so it stacks there too). */
+@container (max-width: 560px) {
+  .case-study-impact {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .case-study-impact > svg {
+    align-self: center;
+    transform: rotate(90deg);
+  }
 }
 
 .case-study-delivery {
@@ -2085,9 +2097,10 @@ body::before {
   .case-study-impact {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 10px;
   }
   .case-study-impact > svg {
+    align-self: center;
     transform: rotate(90deg);
   }
 }

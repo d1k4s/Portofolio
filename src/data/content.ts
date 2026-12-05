@@ -181,7 +181,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
         },
         {
           title: "AI, Computer Vision & Data",
-          subtitle: "Edge Computer Vision Real-Time, Model Prediksi ML, Pengolahan & Analisis Data",
+          subtitle: "Edge Computer Vision Real Time, Model Prediksi ML, Pengolahan & Analisis Data",
           skills: [
             "Python & PyTorch",
             "YOLOv8 Edge Vision",
@@ -203,12 +203,12 @@ export const content: Record<'id' | 'en', ContentDict> = {
       items: [
         {
           id: "asli-wangi-pos",
-          title: "Aplikasi POS Asli Wangi",
+          title: "Aplikasi Kasir Asli Wangi",
           category: "Aplikasi Mobile",
-          tagline: "Sistem POS Offline-First Berlatensi Rendah",
-          description: "Point of sale multi-cabang yang dirancang dengan antrean SQLite lokal dan sinkronisasi latar belakang bebas konflik. Tetap beroperasi lancar saat jaringan terputus total.",
-          outcome: "Memangkas waktu tunggu antrean kasir hingga 40% dan menghilangkan selisih rekonsiliasi stok.",
-          before: "Antrean & Rekap Manual (Fee 2–3%)",
+          tagline: "Sistem kasir berbasis pesanan khusus yang bekerja super cepat, lengkap dengan pembayaran otomatis terintegrasi tanpa potongan biaya.",
+          description: "Point of sale multi cabang yang dirancang dengan antrean SQLite lokal dan sinkronisasi latar belakang bebas konflik. Tetap beroperasi lancar saat jaringan terputus total.",
+          outcome: "Mengurangi durasi antrean hingga 40% lewat transaksi cepat, sekaligus membebaskan pemilik usaha dari biaya admin.",
+          before: "Antrean & Rekap Manual",
           stack: ["Flutter", "Supabase", "WebHook", "Payment Gateway Internal", "Thermal ESC/POS"],
           image: "/projects/pos.png",
           links: {
@@ -221,7 +221,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           title: "Aplikasi Mobile & Desktop Sari Wangi",
           category: "Aplikasi Mobile & Desktop",
           tagline: "Manajemen Inventaris Kolaboratif",
-          description: "Aplikasi mobile lintas platform untuk pelacakan inventaris real-time dan kolaborasi antar anggota tim.",
+          description: "Aplikasi mobile lintas platform untuk pelacakan inventaris real time dan kolaborasi antar anggota tim.",
           outcome: "Meningkatkan akurasi inventaris hingga 35% dan mengurangi kesalahan input data manual.",
           before: "Pencatatan Stok Manual",
           stack: ["Flutter", "Javascript", "Firebase", "Electron"],
@@ -235,10 +235,10 @@ export const content: Record<'id' | 'en', ContentDict> = {
           id: "studyo.io-internship",
           title: "Magang Studyo.io",
           category: "Magang Mobile",
-          tagline: "Mobile Developer",
+          tagline: "Full Stack Game Developer (Modul Geometri)",
           description: "Mendapatkan pengalaman langsung dalam pengembangan aplikasi mobile menggunakan Flutter dan Dart, dengan fokus pada state management dan desain UI/UX.",
-          outcome: "Mengembangkan aplikasi mobile fungsional dan berkontribusi pada proses pengembangan tim.",
-          before: "Pengembangan Mobile Manual",
+          outcome: "Membangun ulang aplikasi lama berbasis Java menggunakan Flutter (Dart), dengan tambahan permainan matematika interaktif dan desain yang lebih menarik.",
+          before: "Aplikasi Berbasis Java dengan Interaktivitas Terbatas",
           stack: ["Flutter", "Dart", "BLoC", "Riverpod", "SQLite"],
           image: "/projects/studyo.png",
           links: {
@@ -271,7 +271,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           stack: ["React/Next.js", "Laravel/Node.js", "PostgreSQL", "MQTT", "WebSockets", "ESP32 (IoT)", "Payment Gateway API"],
           image: "/projects/sultanfarm.png",
           links: {
-            github: "https://github.com/REDACTED",
+            github: "https://drive.google.com/file/d/1TU7yozYvsn74m57q-LAYitN2ymO0jd8o/view?usp=sharing",
           },
         },
         {
@@ -279,13 +279,13 @@ export const content: Record<'id' | 'en', ContentDict> = {
           title: "Portofolio Editor Film & Pascaproduksi",
           category: "Website Freelance",
           tagline: "Showcase Editing Film & Video Interaktif dengan Konsultasi WhatsApp Langsung",
-          description: "Portofolio digital bergaya editorial untuk Satrya Sabil W., seorang Digital Imaging Technician (DIT) dan Editor Video asal Jember. Situs ini menata dua tahun karya pascaproduksi—dari film layar lebar dan video klip hingga iklan layanan masyarakat—dalam grid yang rapi dan mudah dipindai, sekaligus mengarahkan calon klien ke alur konsultasi proyek.",
+          description: "Portofolio digital bergaya editorial untuk Satrya Sabil W., seorang Film Editor Video asal Jember. Situs ini menata dua tahun karya pascaproduksi dari film layar lebar dan video klip hingga iklan layanan masyarakat dalam grid yang rapi dan mudah dipindai, sekaligus mengarahkan calon klien ke alur konsultasi proyek.",
           outcome: "Showcase proyek terstruktur, proses lead generation yang lebih ringkas, serta kredibilitas dan social proof.",
           before: "Portofolio Manual / Google Drive",
           stack: ["React/Next.js", "Custom CSS", "WhatsApp Click-to-Chat API", "Vercel"],
           image: "/projects/porto.png",
           links: {
-            github: "https://github.com/REDACTED",
+            github: "https://porto-digital-sabil.vercel.app/",
           },
         },
       ],
@@ -366,7 +366,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           role: "Freelance Website",
           company: "Personal Branding",
           location: "Jember, Indonesia",
-          description: "Portofolio digital bergaya editorial yang elegan, dirancang untuk seorang Digital Imaging Technician (DIT) dan Editor Video asal Jember. Situs ini merangkum dua tahun karya pascaproduksi mulai dari film layar lebar, video klip musik, hingga iklan layanan masyarakat ke dalam tata letak grid yang rapi dan mudah dipindai, sekaligus mengarahkan calon klien secara langsung ke alur konsultasi proyek yang disesuaikan.",
+          description: "Portofolio digital bergaya editorial yang elegan, dirancang untuk seorang Film Editor Video asal Jember. Situs ini merangkum dua tahun karya pascaproduksi mulai dari film layar lebar, video klip musik, hingga iklan layanan masyarakat ke dalam tata letak grid yang rapi dan mudah dipindai, sekaligus mengarahkan calon klien secara langsung ke alur konsultasi proyek yang disesuaikan.",
         },
         {
           id: "makanlai-freelance",
@@ -521,12 +521,12 @@ export const content: Record<'id' | 'en', ContentDict> = {
       items: [
         {
           id: "asli-wangi-pos",
-          title: "Asli Wangi POS Application",
+          title: "Asli Wangi Cashier Application",
           category: "Mobile Application",
-          tagline: "Low-Latency Offline-First POS System",
+          tagline: "A custom cashier app designed for instant checkout, complete with built in digital payments and no extra fees",
           description: "Multi-branch point of sale engineered around local SQLite queues and conflict-free background synchronization. Operates smoothly during total network blackouts.",
           outcome: "Decreased checkout queue wait times by 40% and eradicated inventory reconciliation discrepancies.",
-          before: "Manual Queue & Stock Recap (2–3% Fee)",
+          before: "Manual Queue & Stock Recap",
           stack: ["Flutter", "Supabase", "WebHook", "Internal Payment Gateway", "Thermal ESC/POS"],
           image: "/projects/pos.png",
           links: {
@@ -553,10 +553,10 @@ export const content: Record<'id' | 'en', ContentDict> = {
           id: "studyo.io-internship",
           title: "Studyo.io Internship",
           category: "Internship Mobile",
-          tagline: "Mobile Developer",
+          tagline: "Full Stack Game Developer (Geometry Module)",
           description: "Gained hands-on experience in mobile app development using Flutter and Dart, focusing on state management and UI/UX design.",
-          outcome: "Developed a functional mobile application and contributed to the team's development process.",
-          before: "Manual Mobile Development",
+          outcome: "Rebuilt a legacy Java application in Flutter (Dart), adding interactive math games with a more engaging design.",
+          before: "Java Based App with Limited Interactivity",
           stack: ["Flutter", "Dart", "BLoC", "Riverpod", "SQLite"],
           image: "/projects/studyo.png",
           links: {
@@ -589,21 +589,21 @@ export const content: Record<'id' | 'en', ContentDict> = {
           stack: [ "React/Next.js", "Laravel/Node.js", "PostgreSQL", "MQTT", "WebSockets", "ESP32 (IoT)", "Payment Gateway API" ],
           image: "/projects/sultanfarm.png",
           links: {
-            github: "https://github.com/REDACTED",
+            github: "https://drive.google.com/file/d/1TU7yozYvsn74m57q-LAYitN2ymO0jd8o/view?usp=sharing",
           },
         },
         {
           id: "porto-freelance",
-          title: "Film Editor & Post-Production Portfolio",
+          title: "Film Editor & Post Production Portfolio",
           category: "Freelance Website",
           tagline: "Interactive Film & Video Editing Showcase with Direct WhatsApp Consultation",
-          description: "A sleek, editorial style digital portfolio designed for Satrya Sabil W., a Jember based Digital Imaging Technician (DIT) and Video Editor. The site organizes two years of post-production work ranging from feature films and music videos to public service announcements into a clean, scannable grid while funneling potential clients directly into a custom project consultation flow.",
+          description: "A sleek, editorial style digital portfolio designed for Satrya Sabil W., a Jember based Film Video Editor. The site organizes two years of post-production work ranging from feature films and music videos to public service announcements into a clean, scannable grid while funneling potential clients directly into a custom project consultation flow.",
           outcome: "Structured Project Showcase, Streamlined Lead Generation and Credibility & Social Proof.",
           before: "Manual Portfolio / Google Drive",
           stack: [ "React/Next.js", "Custom CSS", "WhatsApp Click-to-Chat API", "Vercel"],
           image: "/projects/porto.png",
           links: {
-            github: "https://github.com/REDACTED",
+            github: "https://porto-digital-sabil.vercel.app/",
           },
         },
       ],
@@ -684,7 +684,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           role: "Freelance Website",
           company: "Personal Branding",
           location: "Jember, Indonesia",
-          description: "A sleek, editorial-style digital portfolio designed for a Jember-based Digital Imaging Technician (DIT) and Video Editor. The site organizes two years of post-production work—ranging from feature films and music videos to public service announcements—into a scannable grid while funneling prospective clients into a tailored project consultation flow.",
+          description: "A sleek, editorial style digital portfolio designed for a Jember-based Film Editor Editor. The site organizes two years of post production work ranging from feature films and music videos to public service announcements into a scannable grid while funneling prospective clients into a tailored project consultation flow.",
         },
         {
           id: "makanlai-freelance",
