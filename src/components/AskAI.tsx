@@ -55,7 +55,7 @@ export const AskAI: React.FC = () => {
       const lower = queryText.toLowerCase();
       if (lower.includes('stack') || lower.includes('bahasa') || lower.includes('skill') || lower.includes('teknologi')) {
         chosenAnswer = aiData.presets.find((p) => p.id === 'tech-stack')?.answer;
-      } else if (lower.includes('bps') || lower.includes('kuliah') || lower.includes('polije') || lower.includes('pengalaman') || lower.includes('kerja')) {
+      } else if (lower.includes('kuliah') || lower.includes('polije') || lower.includes('pendidikan') || lower.includes('pengalaman') || lower.includes('kerja')) {
         chosenAnswer = aiData.presets.find((p) => p.id === 'experience')?.answer;
       } else if (lower.includes('proyek') || lower.includes('project') || lower.includes('pos') || lower.includes('yolo') || lower.includes('vision')) {
         chosenAnswer = aiData.presets.find((p) => p.id === 'top-projects')?.answer;
@@ -86,7 +86,9 @@ export const AskAI: React.FC = () => {
         aria-label="Open portfolio AI assistant"
       >
         <span className="w-2 h-2 rounded-full bg-[var(--sc-ink)]" />
-        <span className="font-semibold tracking-tight">Ask Dika</span>
+        <span className="font-semibold tracking-tight">
+          {lang === 'id' ? 'Tanya Dika' : 'Ask Dika'}
+        </span>
       </button>
 
       {/* Floating Dialog Modal (Aswin Panengal Minimal Monochrome Style) */}
@@ -103,7 +105,7 @@ export const AskAI: React.FC = () => {
                 {aiData.title}
               </span>
               <span className="text-[10px] text-[var(--sc-ink-soft)] font-mono">
-                / interactive
+                {lang === 'id' ? '/ interaktif' : '/ interactive'}
               </span>
             </div>
 

@@ -8,6 +8,7 @@ import {
   ChevronRight,
   GitBranch,
   ExternalLink,
+  Clock,
   Smartphone,
   Server,
   Layers,
@@ -238,28 +239,53 @@ export const Projects: React.FC = () => {
                 </figure>
                 <div className="flex flex-wrap gap-2 justify-center mt-3">
                   {activeProject.links.github && (
-                    <a
-                      href={activeProject.links.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="wave-target inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--line)] bg-[var(--sc-surface)] hover:bg-[var(--sc-ink)] hover:text-[var(--sc-canvas)] text-xs font-semibold transition-colors"
-                    >
-                      <GitBranch size={14} />
-                      <WaveText>{lang === 'id' ? 'Kode Sumber' : 'View Source'}</WaveText>
-                      <ArrowUpRight size={14} />
-                    </a>
+                    activeProject.pending?.source ? (
+                      <button
+                        type="button"
+                        disabled
+                        title={lang === 'id' ? 'Repo belum dipublikasikan' : 'Repository not published yet'}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dashed border-[var(--line)] bg-[var(--sc-surface)] text-[var(--sc-ink-soft)] text-xs font-semibold opacity-60 cursor-not-allowed select-none"
+                      >
+                        <GitBranch size={14} />
+                        <span>{t.projects.sourcePendingLabel}</span>
+                        <Clock size={14} />
+                      </button>
+                    ) : (
+                      <a
+                        href={activeProject.links.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="wave-target inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--line)] bg-[var(--sc-surface)] hover:bg-[var(--sc-ink)] hover:text-[var(--sc-canvas)] text-xs font-semibold transition-colors"
+                      >
+                        <GitBranch size={14} />
+                        <WaveText>{t.projects.sourceLabel}</WaveText>
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )
                   )}
                   {activeProject.links.demo && (
-                    <a
-                      href={activeProject.links.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="wave-target inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--sc-ink)] text-[var(--sc-canvas)] hover:opacity-90 text-xs font-semibold transition-opacity"
-                    >
-                      <ExternalLink size={14} />
-                      <WaveText>{lang === 'id' ? 'Kunjungi Demo' : 'Live Demo'}</WaveText>
-                      <ArrowUpRight size={14} />
-                    </a>
+                    activeProject.pending?.demo ? (
+                      <button
+                        type="button"
+                        disabled
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dashed border-[var(--line)] bg-[var(--sc-surface)] text-[var(--sc-ink-soft)] text-xs font-semibold opacity-60 cursor-not-allowed select-none"
+                      >
+                        <ExternalLink size={14} />
+                        <span>{t.projects.demoInProgressLabel}</span>
+                        <Clock size={14} />
+                      </button>
+                    ) : (
+                      <a
+                        href={activeProject.links.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="wave-target inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--sc-ink)] text-[var(--sc-canvas)] hover:opacity-90 text-xs font-semibold transition-opacity"
+                      >
+                        <ExternalLink size={14} />
+                        <WaveText>{t.projects.demoLabel}</WaveText>
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )
                   )}
                 </div>
               </div>
@@ -280,7 +306,7 @@ export const Projects: React.FC = () => {
                 <dl className="case-study-facts">
                   <div>
                     <dt>{lang === 'id' ? 'Peran' : 'Role'}</dt>
-                    <dd>{lang === 'id' ? 'Project Lead & Developer' : 'Project Lead & Developer'}</dd>
+                    <dd>{activeProject.role}</dd>
                   </div>
                   <div>
                     <dt>{lang === 'id' ? 'Cakupan' : 'Ownership'}</dt>
@@ -316,7 +342,9 @@ export const Projects: React.FC = () => {
                       {lang === 'id' ? 'Simulasi Alur Arsitektur' : 'Architecture Route Simulation'}
                     </span>
                     <span className="text-[11px] text-[var(--sc-ink-soft)]">
-                      {archRoute === 'client' ? 'Client / Edge Stream' : 'Database & Webhook'}
+                      {archRoute === 'client'
+                        ? (lang === 'id' ? 'Aliran Klien / Edge' : 'Client / Edge Stream')
+                        : (lang === 'id' ? 'Database & Webhook' : 'Database & Webhook')}
                     </span>
                   </div>
 
@@ -343,14 +371,16 @@ export const Projects: React.FC = () => {
                     <div className="diagram-input">
                       <span>
                         {archRoute === 'client'
-                          ? 'Input: User Touch / Camera Stream'
-                          : 'Input: Webhook / DB Listener'}
+                          ? (lang === 'id' ? 'Input: Sentuhan Pengguna / Stream Kamera' : 'Input: User Touch / Camera Stream')
+                          : (lang === 'id' ? 'Input: Webhook / Listener DB' : 'Input: Webhook / DB Listener')}
                       </span>
                     </div>
                     <div className="diagram-stem" />
                     <div className="router-node">
                       <strong>
-                        {archRoute === 'client' ? 'Local State / Model Inference / Cloud State' : 'Async Real-Time Dispatcher'}
+                        {archRoute === 'client'
+                          ? (lang === 'id' ? 'State Lokal / Inferensi Model / State Cloud' : 'Local State / Model Inference / Cloud State')
+                          : (lang === 'id' ? 'Dispatcher Waktu Nyata' : 'Real Time Dispatcher')}
                       </strong>
                     </div>
 

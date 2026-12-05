@@ -7,16 +7,16 @@ import { gsap } from 'gsap';
 
 const FOCUS_ROLES_ID = [
   'Full Stack Developer & AI Engineer',
-  'Cross-Platform Mobile Engineer (Flutter)',
+  'Multiplatform Mobile Engineer (Flutter)',
   'Edge Computer Vision Specialist (YOLOv8)',
-  'High-Performance Web & Desktop Architect',
+  'Web & Desktop App Developer',
 ];
 
 const FOCUS_ROLES_EN = [
   'Full Stack Developer & AI Engineer',
-  'Cross-Platform Mobile Architect (Flutter)',
+  'Multiplatform Mobile Developer (Flutter)',
   'Edge Computer Vision Specialist (YOLOv8)',
-  'High-Performance Web & Desktop Engineer',
+  'Web & Desktop App Developer',
 ];
 
 const HEADLINE_LINES = ['DWI NAFIS', 'MAHARDIKA'];

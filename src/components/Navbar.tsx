@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useI18n } from '../context/I18nContext';
 import { useTheme } from '../context/ThemeContext';
 import { WaveText } from './WaveText';
-import { Sun, Moon, Menu, X, ArrowUpRight, FileDown } from 'lucide-react';
+import { Sun, Moon, Menu, X, ArrowUpRight, FileDown, Clock } from 'lucide-react';
+
+// Flip to true once the updated CV file is ready to publish.
+const RESUME_AVAILABLE = false;
 
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
@@ -150,7 +153,7 @@ export const Navbar: React.FC = () => {
                   className="flex items-center gap-3 text-lg font-bold text-[#141414] hover:opacity-85 transition-opacity"
                   aria-label="Close navigation"
                 >
-                  <FallingText text="Close" />
+                  <FallingText text={lang === 'id' ? 'Tutup' : 'Close'} />
                   <span className="w-12 h-12 rounded-full bg-[#141414] text-[#fafafa] flex items-center justify-center transition-transform hover:rotate-90">
                     <X size={20} />
                   </span>
@@ -174,14 +177,27 @@ export const Navbar: React.FC = () => {
 
                 {/* Secondary Links */}
                 <div className="flex flex-wrap gap-4 pt-4 border-t border-[#deddd8]">
-                  <a
-                    href="/Dwi_Nafis_Mahardika_Resume.md"
-                    target="_blank"
-                    className="wave-target inline-flex items-center gap-2 text-sm font-semibold text-[#5b5a57] hover:text-[#141414]"
-                  >
-                    <FileDown size={16} />
-                    <WaveText>{t.nav.resume}</WaveText>
-                  </a>
+                  {RESUME_AVAILABLE ? (
+                    <a
+                      href="/Dwi_Nafis_Mahardika_Resume.md"
+                      target="_blank"
+                      className="wave-target inline-flex items-center gap-2 text-sm font-semibold text-[#5b5a57] hover:text-[#141414]"
+                    >
+                      <FileDown size={16} />
+                      <WaveText>{t.nav.resume}</WaveText>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      title={lang === 'id' ? 'CV sedang diperbarui' : 'CV is being updated'}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#5b5a57] opacity-60 cursor-not-allowed select-none"
+                    >
+                      <FileDown size={16} />
+                      <span>{t.nav.resumeUpdating}</span>
+                      <Clock size={14} />
+                    </button>
+                  )}
                   <a
                     href="https://wa.me/REDACTED"
                     target="_blank"

@@ -16,12 +16,12 @@ const GitHubIcon = () => (
 );
 
 export const Contact: React.FC = () => {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
   const email = 'REDACTED@example.com';
-  const whatsappNumber = '+62 000-0000-0000';
+  const whatsappNumber = '+62 000 0000 0000';
   const whatsappUrl = 'https://wa.me/REDACTED';
 
   const handleCopyEmail = async () => {
@@ -33,6 +33,14 @@ export const Contact: React.FC = () => {
       // fallback
     }
   };
+
+  const waMessage = formData.name
+    ? (lang === 'id'
+        ? `Halo Dwi Nafis, saya ${formData.name}. ${formData.message || 'Saya ingin membahas proyek atau kolaborasi.'}`
+        : `Hi Dwi Nafis, I'm ${formData.name}. ${formData.message || 'I would like to discuss a project or collaboration.'}`)
+    : (lang === 'id'
+        ? 'Halo Dwi Nafis, saya ingin membahas proyek atau kolaborasi.'
+        : 'Hi Dwi Nafis, I would like to discuss a project or collaboration.');
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -177,11 +185,7 @@ export const Contact: React.FC = () => {
                 </button>
 
                 <a
-                  href={`https://wa.me/REDACTED?text=${encodeURIComponent(
-                    formData.name
-                      ? `Halo Dwi Nafis, saya ${formData.name}. ${formData.message || 'Saya ingin mendiskusikan peluang proyek/kolaborasi.'}`
-                      : 'Halo Dwi Nafis, saya ingin mendiskusikan peluang proyek/kolaborasi.'
-                  )}`}
+                  href={`https://wa.me/REDACTED?text=${encodeURIComponent(waMessage)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[var(--line)] bg-[var(--sc-surface)] text-[var(--sc-ink)] font-semibold text-sm hover:border-[var(--sc-ink)] transition-colors min-h-[48px]"

@@ -127,39 +127,40 @@ void main() {
 const CODE_SOURCE = `const dwiNafis = {
   name: "Dwi Nafis Mahardika",
   role: "Full Stack Developer & AI Engineer",
-  focus: ["Edge Computer Vision", "Offline-First Mobile", "Cloud APIs"],
+  focus: ["Edge Computer Vision", "Offline First Mobile", "Web Platforms"],
   experience: [
-    { role: "Mobile POS Cashier Application", org: "Asli Wangi Parfume", tech: "Flutter, Supabase, ESC/POS" },
-    { role: "Collaborative Inventory System", org: "Sari Wangi Parfume", tech: "Cross-Platform Sync" },
-    { role: "Mobile Developer Intern", org: "Studyo.io", tech: "Dart 2D Engine, State Management" },
-    { role: "AI & Web Developer", org: "PT DataIns X BRIN", tech: "Crop Planning ML Models" },
-    { role: "Computer Vision Engineer", org: "CV Sultan Farm MSIB", tech: "Python, YOLOv8, Raspberry Pi" }
+    { role: "Project Lead & Developer", org: "Asli Wangi Parfume", tech: "Flutter, Supabase, ESC/POS" },
+    { role: "Mobile & Desktop App Developer", org: "Sari Wangi Parfume", tech: "Flutter, Electron, Firebase" },
+    { role: "Mobile Game Developer", org: "Studyo.io", tech: "Flutter, Dart, 2D Physics" },
+    { role: "AI & Web Platform Developer", org: "PT DataIns X BRIN", tech: "Laravel, Random Forest" },
+    { role: "AI & Computer Vision Engineer", org: "CV Sultan Farm MSIB", tech: "Python, YOLOv8, Raspberry Pi" }
   ],
   education: {
     degree: "Bachelor of Applied Science in Informatics",
     institution: "State Polytechnic of Jember (POLIJE)",
-    focus: "Distributed Systems & Machine Learning"
+    focus: "Distributed Systems & Computer Vision"
   },
   projects: {
-    AsliWangiPOS: "Low-latency offline-first SQLite sync engine & ESC/POS printing",
-    IndustrialDefectInspector: "60 FPS real-time conveyor anomaly detection with YOLOv8",
-    SmartAnalyticsHub: "Automated regional data ETL pipeline & statistical dashboard"
+    AsliWangiPOS: "SQLite sync engine that works offline with ESC/POS printing",
+    SariWangiInventory: "Live stock tracking across mobile and desktop",
+    SmartAgri: "Crop planning platform with Random Forest predictions",
+    SultanFarm: "IoT livestock monitoring with live investor dashboard"
   },
   skills: {
     mobile: ["Flutter", "Dart", "BLoC", "Riverpod", "SQLite"],
     web: ["React", "TypeScript", "Tailwind CSS", "Vite", "Next.js"],
-    aiAndVision: ["Python", "PyTorch", "YOLOv8", "OpenCV", "TensorRT"],
-    backend: ["FastAPI", "Laravel", "PostgreSQL", "Docker"]
+    aiAndVision: ["Python", "PyTorch", "YOLOv8", "OpenCV"],
+    backend: ["FastAPI", "Laravel", "PostgreSQL", "Supabase"]
   },
   contact: {
     email: "REDACTED@example.com",
-    whatsapp: "+62 000-0000-0000",
+    whatsapp: "+62 000 0000 0000",
     github: "https://github.com/REDACTED"
   }
 };
 
 export default function Portfolio() {
-  return <main className="portfolio-stage">{/* Engineered with precision */}</main>;
+  return <main className="portfolio-stage" />;
 }`;
 
 interface GlyphBackgroundProps {

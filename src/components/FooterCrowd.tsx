@@ -21,7 +21,7 @@ interface Pedestrian {
 }
 
 export const FooterCrowd: React.FC = () => {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const sceneRef = useRef<HTMLButtonElement>(null);
   const backCanvasRef = useRef<HTMLCanvasElement>(null);
   const frontCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -364,7 +364,9 @@ export const FooterCrowd: React.FC = () => {
 
           {/* Interactive Pause indicator overlay badge */}
           <div className="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/60 backdrop-blur-sm text-[10px] text-white font-medium opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none">
-            {paused ? '▶ Resume' : '⏸ Pause'}
+            {paused
+              ? (lang === 'id' ? '▶ Lanjut' : '▶ Resume')
+              : (lang === 'id' ? '⏸ Jeda' : '⏸ Pause')}
           </div>
         </button>
 
