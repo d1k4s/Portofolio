@@ -22,9 +22,9 @@ Lulusan D4 Teknik Informatika (IPK 3.79) dan Software Engineer multidisiplin den
 
 ### Asli Wangi Parfume – Kab. Jember, Jawa Timur, Indonesia | *Feb 2026 – Agu 2026*
 **Freelance Mobile Cashier (POS) Application Developer**
-- Mengembangkan aplikasi kasir seluler (Mobile POS) berbasis Flutter dan Firebase dengan metode pembayaran ganda (Tunai & QRIS real-time) serta sistem webhook HTTP mandiri untuk verifikasi QRIS otomatis tanpa biaya admin pihak ketiga.
+- Mengembangkan aplikasi kasir seluler (Mobile POS) berbasis Flutter (Provider) dan Supabase dengan metode pembayaran ganda (Tunai & QRIS real-time) serta sistem webhook HTTP mandiri untuk verifikasi QRIS otomatis tanpa biaya admin pihak ketiga.
 - Mengintegrasikan printer thermal Bluetooth (ESC/POS Commands), fitur Auto-Sync katalog dari panel admin, pelacakan status pesanan (Confirm, Pending, Cancel), dan filter pencarian cerdas.
-- **Teknologi:** Flutter, Dart, Firebase (Firestore, Realtime DB, Auth), ESC/POS Bluetooth SDK, HTTP Webhooks, REST API.
+- **Teknologi:** Flutter, Dart, Provider, Supabase (PostgreSQL, Realtime), ESC/POS Bluetooth SDK, HTTP Webhooks, REST API.
 
 ### Sari Wangi – Kab. Jember, Jawa Timur, Indonesia | *Feb 2026 – Agu 2026*
 **Freelance Mobile & Desktop Collaborative Asset Management Developer**

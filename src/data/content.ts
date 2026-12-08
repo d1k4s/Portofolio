@@ -221,7 +221,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           description: "Aplikasi kasir untuk banyak cabang dengan antrean SQLite lokal dan sinkronisasi latar belakang. Transaksi tetap jalan saat jaringan putus.",
           outcome: "Pemilik usaha memangkas waktu antrean 40% dan berhenti membayar biaya admin.",
           before: "Antrean & Rekap Manual",
-          stack: ["Flutter", "Supabase", "WebHook", "Payment Gateway Internal", "Thermal ESC/POS"],
+          stack: ["Flutter", "Provider", "Supabase", "WebHook", "Payment Gateway Internal", "Thermal ESC/POS"],
           image: "/projects/pos.png",
           links: {
             github: "https://github.com/REDACTED",
@@ -241,7 +241,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           description: "Aplikasi lintas platform untuk melacak stok waktu nyata dan bekerja bersama antar anggota tim.",
           outcome: "Tim menaikkan akurasi stok 35% dan menekan kesalahan input manual.",
           before: "Pencatatan Stok Manual",
-          stack: ["Flutter", "Javascript", "Firebase", "Electron"],
+          stack: ["Flutter", "Supabase", "Electron.js", "Javascript"],
           image: "/projects/sariwangi-desktop.png",
           links: {
             github: "https://github.com/REDACTED",
@@ -555,7 +555,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           description: "A point of sale for multiple branches with local SQLite queues and background sync. Transactions keep running when the network drops.",
           outcome: "Owners cut checkout queue time by 40% and stopped paying admin fees.",
           before: "Manual Queue & Stock Recap",
-          stack: ["Flutter", "Supabase", "WebHook", "Internal Payment Gateway", "Thermal ESC/POS"],
+          stack: ["Flutter", "Provider", "Supabase", "WebHook", "Internal Payment Gateway", "Thermal ESC/POS"],
           image: "/projects/pos.png",
           links: {
             github: "https://github.com/REDACTED",
@@ -575,7 +575,7 @@ export const content: Record<'id' | 'en', ContentDict> = {
           description: "An app for mobile and desktop with live stock tracking and team collaboration.",
           outcome: "Teams raised stock accuracy by 35% and cut manual entry errors.",
           before: "Manual Stock Records",
-          stack: ["Flutter", "Javascript", "Firebase", "Electron"],
+          stack: ["Flutter", "Supabase", "Electron.js", "Javascript"],
           image: "/projects/sariwangi-desktop.png",
           links: {
             github: "https://github.com/REDACTED",

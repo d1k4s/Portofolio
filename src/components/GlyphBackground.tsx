@@ -129,8 +129,8 @@ const CODE_SOURCE = `const dwiNafis = {
   role: "Full Stack Developer & AI Engineer",
   focus: ["Edge Computer Vision", "Offline First Mobile", "Web Platforms"],
   experience: [
-    { role: "Project Lead & Developer", org: "Asli Wangi Parfume", tech: "Flutter, Supabase, ESC/POS" },
-    { role: "Mobile & Desktop App Developer", org: "Sari Wangi Parfume", tech: "Flutter, Electron, Firebase" },
+    { role: "Project Lead & Developer", org: "Asli Wangi Parfume", tech: "Flutter, Provider, Supabase, ESC/POS" },
+    { role: "Mobile & Desktop App Developer", org: "Sari Wangi Parfume", tech: "Flutter, Supabase, Electron.js" },
     { role: "Mobile Game Developer", org: "Studyo.io", tech: "Flutter, Dart, 2D Physics" },
     { role: "AI & Web Platform Developer", org: "PT DataIns X BRIN", tech: "Laravel, Random Forest" },
     { role: "AI & Computer Vision Engineer", org: "CV Sultan Farm MSIB", tech: "Python, YOLOv8, Raspberry Pi" }
