@@ -1,26 +1,57 @@
-# Portfolio: Dwi Nafis Mahardika (Aswin Panengal Clone)
+# Dwi Nafis Mahardika — Developer Portfolio
 
-High-performance, pixel-level clone of [aswinpanengal.me](https://www.aswinpanengal.me/) tailored for **Dwi Nafis Mahardika** (Software Engineer — Mobile, Frontend, Desktop, AI & Computer Vision).
+Interactive developer portfolio for **Dwi Nafis Mahardika** — Software Engineer specializing in **Mobile (Flutter)**, **Full-Stack Web**, **Desktop (Electron)**, and **Applied AI & Computer Vision**.
 
-## Key Highlights
-- **Exact Visual & Animation Parity:**
-  - Wave glyph micro-interaction text hover (`span.wave-glyph`).
-  - Staggered desktop & mobile adaptive Experience Roadmap with dynamic SVG Bezier path (`journey-road-ink`) scrubbed via GSAP ScrollTrigger.
-  - Interactive Project Accordions (`<details>`).
-  - Dual-layer Canvas Pedestrian Crowd Loop (Church Street 105 pedestrians sprite animation around central stationary portrait) with Pause/Resume toggle & IntersectionObserver auto-throttle.
-- **Bilingual (i18n):** Instant toggle between Indonesian (`id`) and English (`en`) with `localStorage` persistence.
-- **Theme Switcher:** Light & Dark mode toggle with `localStorage` persistence and CSS variable tokens.
-- **Optimized for Vercel:** Zero-jank 60–120 FPS animations, GPU-accelerated transforms, `100dvh` viewport handling, clean SPA routing (`vercel.json`).
-- **Contact:** One-click copy email, instant email draft generator, and WhatsApp quick chat (configured via `.env`).
+**Live Site:** [bydika.sbs](https://bydika.sbs) · **LinkedIn:** [dwi-nafis-mahardika](https://www.linkedin.com/in/dwi-nafis-mahardika/)
 
-## Development
+---
+
+## Key Features
+
+- **Interactive Motion & Micro-Interactions:** Wave glyph hover effects, GPU-accelerated transitions, and a responsive Experience Roadmap with a dynamic SVG Bezier path scrubbed via GSAP ScrollTrigger.
+- **Canvas Crowd Simulation:** Dual-layer HTML5 Canvas pedestrian sprite loop around a central portrait, featuring a Pause/Resume toggle and `IntersectionObserver` auto-throttling for smooth performance.
+- **Interactive Project Showcase & Ask AI:** Expandable project case studies (`<details>`) and built-in Ask AI Q&A presets highlighting engineering work and outcomes.
+- **Bilingual (ID / EN):** Instant language switching between Indonesian and English with `localStorage` persistence.
+- **Theme Switcher:** Light and Dark mode powered by CSS variable tokens and `localStorage` persistence.
+- **Quick Contact:** One-click email copy, instant email draft generator, and WhatsApp direct chat.
+
+## Tech Stack
+
+- **Core:** React 19, TypeScript, Vite
+- **Styling:** Tailwind CSS, CSS Custom Properties
+- **Animation:** GSAP (`@gsap/react`, ScrollTrigger)
+- **Icons:** Lucide React
+- **Deployment:** Vercel (`vercel.json` SPA routing)
+
+## Getting Started
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Production Build
+### Environment Variables
+
+Create a `.env` file in the project root to configure contact and social links:
+
+```env
+VITE_EMAIL=your@email.com
+VITE_WHATSAPP_NUMBER=628xxxxxxxxxx
+VITE_WHATSAPP_URL=https://wa.me/628xxxxxxxxxx
+VITE_LINKEDIN_URL=https://www.linkedin.com/in/your-profile/
+VITE_GITHUB_URL=https://github.com/your-username
+```
+
+### Production Build
+
 ```bash
 npm run build
 ```
-Output directory: `dist/`
+
+The production bundle is output to `dist/`.
+
+---
+
+## Inspiration
+
+Visual direction and interactive layout inspired by [Aswin Panengal](https://www.aswinpanengal.me/).
