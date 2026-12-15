@@ -1,6 +1,6 @@
 # DWI NAFIS MAHARDIKA
 **Software Engineer (Mobile | Frontend & Website | Desktop | AI & Computer Vision)**  
-Kab. Jember, Jawa Timur, Indonesia | REDACTED@example.com | +62 000-0000-0000
+Kab. Jember, Jawa Timur, Indonesia | Contact via Portfolio
 
 ---
 

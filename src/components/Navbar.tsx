@@ -198,46 +198,54 @@ export const Navbar: React.FC = () => {
                       <Clock size={14} />
                     </button>
                   )}
-                  <a
-                    href="https://wa.me/REDACTED"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="wave-target inline-flex items-center gap-2 text-sm font-semibold text-[#5b5a57] hover:text-[#141414]"
-                  >
-                    <WaveText>WhatsApp</WaveText>
-                    <ArrowUpRight size={14} />
-                  </a>
+                  {import.meta.env.VITE_WHATSAPP_URL && (
+                    <a
+                      href={import.meta.env.VITE_WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="wave-target inline-flex items-center gap-2 text-sm font-semibold text-[#5b5a57] hover:text-[#141414]"
+                    >
+                      <WaveText>WhatsApp</WaveText>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  )}
                 </div>
               </div>
 
               {/* Panel Footer */}
               <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#deddd8]">
-                <a
-                  href="mailto:REDACTED@example.com"
-                  className="wave-target text-sm font-semibold text-[#141414] hover:underline"
-                >
-                  <WaveText>REDACTED@example.com</WaveText>
-                </a>
+                {import.meta.env.VITE_EMAIL && (
+                  <a
+                    href={`mailto:${import.meta.env.VITE_EMAIL}`}
+                    className="wave-target text-sm font-semibold text-[#141414] hover:underline"
+                  >
+                    <WaveText>{import.meta.env.VITE_EMAIL}</WaveText>
+                  </a>
+                )}
 
                 <div className="flex items-center gap-2">
-                  <a
-                    href="https://linkedin.com/in/REDACTED/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-[#141414] text-[#fafafa] flex items-center justify-center hover:-translate-y-1 transition-transform"
-                    aria-label="LinkedIn"
-                  >
-                    <LinkedInIcon />
-                  </a>
-                  <a
-                    href="https://github.com/REDACTED"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-[#141414] text-[#fafafa] flex items-center justify-center hover:-translate-y-1 transition-transform"
-                    aria-label="GitHub"
-                  >
-                    <GitHubIcon />
-                  </a>
+                  {import.meta.env.VITE_LINKEDIN_URL && (
+                    <a
+                      href={import.meta.env.VITE_LINKEDIN_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 rounded-full bg-[#141414] text-[#fafafa] flex items-center justify-center hover:-translate-y-1 transition-transform"
+                      aria-label="LinkedIn"
+                    >
+                      <LinkedInIcon />
+                    </a>
+                  )}
+                  {import.meta.env.VITE_GITHUB_URL && (
+                    <a
+                      href={import.meta.env.VITE_GITHUB_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 rounded-full bg-[#141414] text-[#fafafa] flex items-center justify-center hover:-translate-y-1 transition-transform"
+                      aria-label="GitHub"
+                    >
+                      <GitHubIcon />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

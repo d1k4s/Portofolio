@@ -153,9 +153,9 @@ const CODE_SOURCE = `const dwiNafis = {
     backend: ["FastAPI", "Laravel", "PostgreSQL", "Supabase"]
   },
   contact: {
-    email: "REDACTED@example.com",
-    whatsapp: "+62 000 0000 0000",
-    github: "https://github.com/REDACTED"
+    email: "${import.meta.env.VITE_EMAIL || ""}",
+    whatsapp: "${import.meta.env.VITE_WHATSAPP_NUMBER || ""}",
+    github: "${import.meta.env.VITE_GITHUB_URL || ""}"
   }
 };
 

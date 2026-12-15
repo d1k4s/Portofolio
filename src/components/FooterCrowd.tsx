@@ -303,13 +303,15 @@ export const FooterCrowd: React.FC = () => {
             <p className="text-xs font-semibold uppercase tracking-wider text-[#b5b5b5]">
               {t.footer.contactTitle}
             </p>
-            <a
-              href="mailto:REDACTED@example.com"
-              className="wave-target inline-flex items-center gap-1.5 text-sm font-semibold text-[#f8f7f4] hover:underline"
-            >
-              <WaveText>REDACTED@example.com</WaveText>
-              <ArrowUpRight size={15} />
-            </a>
+            {import.meta.env.VITE_EMAIL && (
+              <a
+                href={`mailto:${import.meta.env.VITE_EMAIL}`}
+                className="wave-target inline-flex items-center gap-1.5 text-sm font-semibold text-[#f8f7f4] hover:underline"
+              >
+                <WaveText>{import.meta.env.VITE_EMAIL}</WaveText>
+                <ArrowUpRight size={15} />
+              </a>
+            )}
             <p className="text-xs text-[#b5b5b5] pt-3">{t.footer.copyright}</p>
           </div>
         </div>
@@ -372,7 +374,9 @@ export const FooterCrowd: React.FC = () => {
 
         <div className="pt-3 pb-6 flex justify-between text-[11px] text-[#b5b5b5]">
           <span>{t.footer.crowdSubtext}</span>
-          <span>WhatsApp: +62 000 0000 0000</span>
+          {import.meta.env.VITE_WHATSAPP_NUMBER && (
+            <span>WhatsApp: {import.meta.env.VITE_WHATSAPP_NUMBER}</span>
+          )}
         </div>
       </div>
     </footer>

@@ -20,9 +20,11 @@ export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
-  const email = 'REDACTED@example.com';
-  const whatsappNumber = '+62 000 0000 0000';
-  const whatsappUrl = 'https://wa.me/REDACTED';
+  const email = import.meta.env.VITE_EMAIL || '';
+  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '';
+  const whatsappUrl = import.meta.env.VITE_WHATSAPP_URL || '';
+  const linkedinUrl = import.meta.env.VITE_LINKEDIN_URL || '';
+  const githubUrl = import.meta.env.VITE_GITHUB_URL || '';
 
   const handleCopyEmail = async () => {
     try {
@@ -68,68 +70,76 @@ export const Contact: React.FC = () => {
 
             {/* Email link with copy pill button */}
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${email}`}
-                  className="wave-target inline-flex items-center gap-2 text-xl sm:text-2xl font-bold text-[var(--sc-ink)] hover:text-[var(--sc-ink-soft)] transition-colors py-1"
-                >
-                  <WaveText>{email}</WaveText>
-                  <ArrowUpRight size={22} />
-                </a>
+              {email && (
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={`mailto:${email}`}
+                    className="wave-target inline-flex items-center gap-2 text-xl sm:text-2xl font-bold text-[var(--sc-ink)] hover:text-[var(--sc-ink-soft)] transition-colors py-1"
+                  >
+                    <WaveText>{email}</WaveText>
+                    <ArrowUpRight size={22} />
+                  </a>
 
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="w-10 h-10 rounded-full border border-[var(--line)] hover:bg-[var(--sc-surface)] text-[var(--sc-ink)] transition-colors flex items-center justify-center relative"
-                  aria-label={t.contact.copyTooltip}
-                >
-                  {copied ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
-                  {copied && (
-                    <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2.5 py-1 text-xs font-semibold rounded bg-[var(--sc-ink)] text-[var(--sc-canvas)] shadow-md whitespace-nowrap">
-                      {t.contact.copiedTooltip}
-                    </span>
-                  )}
-                </button>
-              </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="w-10 h-10 rounded-full border border-[var(--line)] hover:bg-[var(--sc-surface)] text-[var(--sc-ink)] transition-colors flex items-center justify-center relative"
+                    aria-label={t.contact.copyTooltip}
+                  >
+                    {copied ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
+                    {copied && (
+                      <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2.5 py-1 text-xs font-semibold rounded bg-[var(--sc-ink)] text-[var(--sc-canvas)] shadow-md whitespace-nowrap">
+                        {t.contact.copiedTooltip}
+                      </span>
+                    )}
+                  </button>
+                </div>
+              )}
 
               {/* WhatsApp direct pill */}
-              <div>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="wave-target inline-flex items-center gap-2.5 px-4 py-2 rounded-lg border border-[var(--line)] bg-[var(--sc-surface)] hover:border-[var(--sc-ink)] text-sm font-semibold text-[var(--sc-ink)] transition-colors"
-                >
-                  <MessageSquare size={16} className="text-emerald-500" />
-                  <WaveText>{whatsappNumber}</WaveText>
-                  <ArrowUpRight size={14} className="text-[var(--sc-ink-soft)]" />
-                </a>
-              </div>
+              {whatsappUrl && whatsappNumber && (
+                <div>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="wave-target inline-flex items-center gap-2.5 px-4 py-2 rounded-lg border border-[var(--line)] bg-[var(--sc-surface)] hover:border-[var(--sc-ink)] text-sm font-semibold text-[var(--sc-ink)] transition-colors"
+                  >
+                    <MessageSquare size={16} className="text-emerald-500" />
+                    <WaveText>{whatsappNumber}</WaveText>
+                    <ArrowUpRight size={14} className="text-[var(--sc-ink-soft)]" />
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* Social links */}
             <div className="flex flex-wrap gap-6 pt-2">
-              <a
-                href="https://linkedin.com/in/REDACTED/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="wave-target inline-flex items-center gap-2 text-sm font-semibold text-[var(--sc-ink)] hover:underline"
-              >
-                <LinkedInIcon />
-                <WaveText>LinkedIn</WaveText>
-                <ArrowUpRight size={14} />
-              </a>
+              {linkedinUrl && (
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="wave-target inline-flex items-center gap-2 text-sm font-semibold text-[var(--sc-ink)] hover:underline"
+                >
+                  <LinkedInIcon />
+                  <WaveText>LinkedIn</WaveText>
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
 
-              <a
-                href="https://github.com/REDACTED"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="wave-target inline-flex items-center gap-2 text-sm font-semibold text-[var(--sc-ink)] hover:underline"
-              >
-                <GitHubIcon />
-                <WaveText>GitHub</WaveText>
-                <ArrowUpRight size={14} />
-              </a>
+              {githubUrl && (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="wave-target inline-flex items-center gap-2 text-sm font-semibold text-[var(--sc-ink)] hover:underline"
+                >
+                  <GitHubIcon />
+                  <WaveText>GitHub</WaveText>
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
             </div>
           </div>
 
@@ -184,16 +194,18 @@ export const Contact: React.FC = () => {
                   <ArrowUpRight size={18} />
                 </button>
 
-                <a
-                  href={`https://wa.me/REDACTED?text=${encodeURIComponent(waMessage)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[var(--line)] bg-[var(--sc-surface)] text-[var(--sc-ink)] font-semibold text-sm hover:border-[var(--sc-ink)] transition-colors min-h-[48px]"
-                >
-                  <MessageSquare size={16} />
-                  <span>{t.contact.whatsappDirect}</span>
-                  <ArrowUpRight size={14} className="opacity-70" />
-                </a>
+                {whatsappUrl && (
+                  <a
+                    href={`${whatsappUrl}?text=${encodeURIComponent(waMessage)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[var(--line)] bg-[var(--sc-surface)] text-[var(--sc-ink)] font-semibold text-sm hover:border-[var(--sc-ink)] transition-colors min-h-[48px]"
+                  >
+                    <MessageSquare size={16} />
+                    <span>{t.contact.whatsappDirect}</span>
+                    <ArrowUpRight size={14} className="opacity-70" />
+                  </a>
+                )}
               </div>
             </form>
           </div>

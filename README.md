@@ -11,7 +11,7 @@ High-performance, pixel-level clone of [aswinpanengal.me](https://www.aswinpanen
 - **Bilingual (i18n):** Instant toggle between Indonesian (`id`) and English (`en`) with `localStorage` persistence.
 - **Theme Switcher:** Light & Dark mode toggle with `localStorage` persistence and CSS variable tokens.
 - **Optimized for Vercel:** Zero-jank 60–120 FPS animations, GPU-accelerated transforms, `100dvh` viewport handling, clean SPA routing (`vercel.json`).
-- **Contact:** One-click copy email (`REDACTED@example.com`), instant email draft generator, and WhatsApp quick chat (`+62 000 0000 0000`).
+- **Contact:** One-click copy email, instant email draft generator, and WhatsApp quick chat (configured via `.env`).
 
 ## Development
 ```bash

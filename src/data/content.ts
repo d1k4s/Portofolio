@@ -133,6 +133,10 @@ export interface ContentDict {
   };
 }
 
+const githubUrl = import.meta.env.VITE_GITHUB_URL || "";
+const email = import.meta.env.VITE_EMAIL || "";
+const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || "";
+
 export const content: Record<'id' | 'en', ContentDict> = {
   id: {
     nav: {
@@ -224,8 +228,8 @@ export const content: Record<'id' | 'en', ContentDict> = {
           stack: ["Flutter", "Provider", "Supabase", "WebHook", "Payment Gateway Internal", "Thermal ESC/POS"],
           image: "/projects/pos.png",
           links: {
-            github: "https://github.com/REDACTED",
-            demo: "https://github.com/REDACTED",
+            github: githubUrl,
+            demo: githubUrl,
           },
           pending: {
             source: true,
@@ -244,8 +248,8 @@ export const content: Record<'id' | 'en', ContentDict> = {
           stack: ["Flutter", "Supabase", "Electron.js", "Javascript"],
           image: "/projects/sariwangi-desktop.png",
           links: {
-            github: "https://github.com/REDACTED",
-            demo: "https://github.com/REDACTED",
+            github: githubUrl,
+            demo: githubUrl,
           },
           pending: {
             source: true,
@@ -462,10 +466,10 @@ export const content: Record<'id' | 'en', ContentDict> = {
           id: "contact-how",
           label: "Bagaimana cara merekrut atau menghubungi?",
           query: "Bagaimana cara terbaik untuk menghubungi atau mengajak kolaborasi?",
-          answer: "Hubungi Dwi lewat:\n• **Email:** REDACTED@example.com\n• **WhatsApp:** +62 000 0000 0000\n• **LinkedIn:** Dwi Nafis Mahardika\n• Atau mengisi formulir kontak di bagian bawah website ini.",
+          answer: `Hubungi Dwi lewat:\n${email ? `• **Email:** ${email}\n` : ""}${whatsappNumber ? `• **WhatsApp:** ${whatsappNumber}\n` : ""}• **LinkedIn:** Dwi Nafis Mahardika\n• Atau mengisi formulir kontak di bagian bawah website ini.`,
         },
       ],
-      fallbackAnswer: "Dwi Nafis bekerja dengan Flutter, React, FastAPI, Laravel, dan Edge Computer Vision (YOLOv8). Untuk pertanyaan spesifik atau penawaran proyek, hubungi WhatsApp +62 000 0000 0000 atau email REDACTED@example.com.",
+      fallbackAnswer: `Dwi Nafis bekerja dengan Flutter, React, FastAPI, Laravel, dan Edge Computer Vision (YOLOv8). Untuk pertanyaan spesifik atau penawaran proyek, ${whatsappNumber ? `hubungi WhatsApp ${whatsappNumber}` : "hubungi lewat formulir kontak"}${email ? ` atau email ${email}` : ""}.`,
     },
   },
   en: {
@@ -558,8 +562,8 @@ export const content: Record<'id' | 'en', ContentDict> = {
           stack: ["Flutter", "Provider", "Supabase", "WebHook", "Internal Payment Gateway", "Thermal ESC/POS"],
           image: "/projects/pos.png",
           links: {
-            github: "https://github.com/REDACTED",
-            demo: "https://github.com/REDACTED",
+            github: githubUrl,
+            demo: githubUrl,
           },
           pending: {
             source: true,
@@ -578,8 +582,8 @@ export const content: Record<'id' | 'en', ContentDict> = {
           stack: ["Flutter", "Supabase", "Electron.js", "Javascript"],
           image: "/projects/sariwangi-desktop.png",
           links: {
-            github: "https://github.com/REDACTED",
-            demo: "https://github.com/REDACTED",
+            github: githubUrl,
+            demo: githubUrl,
           },
           pending: {
             source: true,
@@ -796,10 +800,10 @@ export const content: Record<'id' | 'en', ContentDict> = {
           id: "contact-how",
           label: "How to hire or contact Dika?",
           query: "How can I get in touch with Dika for job opportunities or projects?",
-          answer: "Reach Dika at:\n• **Email:** REDACTED@example.com\n• **WhatsApp:** +62 000 0000 0000\n• **LinkedIn:** Dwi Nafis Mahardika\n• Or leave a message in the Contact section below.",
+          answer: `Reach Dika at:\n${email ? `• **Email:** ${email}\n` : ""}${whatsappNumber ? `• **WhatsApp:** ${whatsappNumber}\n` : ""}• **LinkedIn:** Dwi Nafis Mahardika\n• Or leave a message in the Contact section below.`,
         },
       ],
-      fallbackAnswer: "Dika Nafis works with Flutter, React, FastAPI, Laravel, and Edge Computer Vision (YOLOv8). For specific questions or contract work, message him on WhatsApp at +62 000 0000 0000 or email REDACTED@example.com.",
+      fallbackAnswer: `Dika Nafis works with Flutter, React, FastAPI, Laravel, and Edge Computer Vision (YOLOv8). For specific questions or contract work, ${whatsappNumber ? `message him on WhatsApp at ${whatsappNumber}` : "use the Contact form below"}${email ? ` or email ${email}` : ""}.`,
     },
   },
 };

@@ -105,16 +105,18 @@ export const Projects: React.FC = () => {
             </p>
           </div>
 
-          <a
-            href="https://github.com/REDACTED"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="wave-target inline-flex items-center gap-2 text-sm font-semibold text-[var(--sc-ink)] hover:text-[var(--sc-ink-soft)] transition-colors self-start md:self-auto py-2"
-          >
-            <GitBranch size={16} />
-            <WaveText>{t.projects.githubLabel}</WaveText>
-            <ArrowUpRight size={16} />
-          </a>
+          {import.meta.env.VITE_GITHUB_URL && (
+            <a
+              href={import.meta.env.VITE_GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="wave-target inline-flex items-center gap-2 text-sm font-semibold text-[var(--sc-ink)] hover:text-[var(--sc-ink-soft)] transition-colors self-start md:self-auto py-2"
+            >
+              <GitBranch size={16} />
+              <WaveText>{t.projects.githubLabel}</WaveText>
+              <ArrowUpRight size={16} />
+            </a>
+          )}
         </div>
 
         {/* Horizontal Project Folders Carousel */}
